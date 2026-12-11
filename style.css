@@ -1,58 +1,65 @@
-/* Monet "Giverny / Nymphéas" – Helle Grundpalette */
+/* Monet "Vétheuil" – Helle Grundpalette passend zum Hintergrundbild */
 :root {
-  --bg: #f6f4ee;                   /* Warmes Leinwand-Creme */
-  --surface: #fdfcf9;              /* Alabaster-Weiß */
-  --surface-alt: #efece3;          /* Zartes Pergament */
-  --text: #25303d;                 /* Tiefes Schieferblau statt hartem Schwarz */
-  --text-muted: #626e7c;           /* Nebelgrau */
-  --border: #dfd9cc;               /* Sanfter Kalkstein */
+  --bg: #f5f2e8;
+  --surface: rgba(253, 251, 246, 0.86);       /* Leicht transparentes Alabaster-Milchglas */
+  --surface-solid: #fdfbf6;
+  --surface-alt: rgba(242, 238, 226, 0.85);
+  --text: #1f2d3d;                            /* Tiefes Schieferblau für hohen Kontrast */
+  --text-muted: #526171;
+  --border: rgba(210, 202, 184, 0.75);
 
-  --primary: #4a6fa5;              /* Giverny-Teichblau */
-  --primary-hover: #3b5b8c;
-  --primary-soft: rgba(74, 111, 165, 0.12);
+  --primary: #3b71ad;                         /* Himmelblau aus dem Gemälde */
+  --primary-hover: #2d5c91;
+  --primary-soft: rgba(59, 113, 173, 0.14);
 
-  --iris: #7c72a0;                 /* Iris-Lavendel */
-  --iris-soft: rgba(124, 114, 160, 0.13);
+  --iris: #6d6da3;                            /* Lavendel-Akzent */
+  --iris-soft: rgba(109, 109, 163, 0.15);
 
-  --success: #4d8268;              /* Weiden- & Seerosengrün */
-  --success-soft: rgba(77, 130, 104, 0.15);
+  --success: #3c7d56;                         /* Sattes Gartengrün */
+  --success-soft: rgba(60, 125, 86, 0.16);
 
-  --danger: #c46565;               /* Gedämpftes Seerosen-Koralle */
-  --danger-soft: rgba(196, 101, 101, 0.14);
+  --danger: #c05a50;                          /* Warmes Dach-Terrakotta */
+  --danger-soft: rgba(192, 90, 80, 0.15);
 
-  --warning: #b8843b;              /* Warmes Sonnenaufgangs-Ocker */
-  --warning-soft: rgba(184, 132, 59, 0.16);
+  --warning: #c28a27;                         /* Sonnenblumen-Ocker */
+  --warning-soft: rgba(194, 138, 39, 0.17);
+
+  /* Steuert, wie stark das Bild durchscheint (0.15 = sehr kräftig, 0.45 = sehr dezent) */
+  --bg-veil: rgba(250, 247, 238, 0.28);
 
   --radius: 16px;
-  --shadow: 0 3px 14px rgba(56, 72, 92, 0.06);
+  --shadow: 0 6px 24px rgba(31, 45, 61, 0.10);
 }
 
-/* Optionaler sanfter Abendlicht-Modus (Monet-Dämmerung) */
+/* Optionaler Abendlicht-Modus (Monet-Dämmerung) */
 [data-theme="dark"] {
-  --bg: #1c2430;
-  --surface: #253040;
-  --surface-alt: #2e3b4e;
-  --text: #f2efe8;
-  --text-muted: #a6b2c2;
-  --border: #3b4a5e;
+  --bg: #18222f;
+  --surface: rgba(28, 39, 53, 0.84);
+  --surface-solid: #1c2735;
+  --surface-alt: rgba(41, 55, 74, 0.86);
+  --text: #f4f1e8;
+  --text-muted: #b0bccb;
+  --border: rgba(96, 118, 146, 0.42);
 
-  --primary: #7ca2d6;
-  --primary-hover: #96b7e3;
-  --primary-soft: rgba(124, 162, 214, 0.18);
+  --primary: #7ca8dc;
+  --primary-hover: #96bce8;
+  --primary-soft: rgba(124, 168, 220, 0.20);
 
-  --iris: #b3a9d6;
-  --iris-soft: rgba(179, 169, 214, 0.18);
+  --iris: #b2ade0;
+  --iris-soft: rgba(178, 173, 224, 0.20);
 
-  --success: #79b496;
-  --success-soft: rgba(121, 180, 150, 0.18);
+  --success: #75b890;
+  --success-soft: rgba(117, 184, 144, 0.20);
 
-  --danger: #df8a8a;
-  --danger-soft: rgba(223, 138, 138, 0.18);
+  --danger: #e2887f;
+  --danger-soft: rgba(226, 136, 127, 0.20);
 
-  --warning: #dfb36f;
-  --warning-soft: rgba(223, 179, 111, 0.18);
+  --warning: #e5bb63;
+  --warning-soft: rgba(229, 187, 99, 0.20);
 
-  --shadow: 0 4px 18px rgba(10, 15, 24, 0.28);
+  --bg-veil: rgba(18, 26, 38, 0.58);
+
+  --shadow: 0 6px 24px rgba(8, 12, 20, 0.36);
 }
 
 * {
@@ -68,18 +75,29 @@ body {
   min-height: 100vh;
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
   background-color: var(--bg);
-  /* Subtiler impressionistischer Lichtschimmer */
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(132, 169, 206, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 14%, rgba(145, 184, 159, 0.14), transparent 38%),
-    radial-gradient(circle at 50% 92%, rgba(224, 194, 142, 0.12), transparent 46%);
-  background-attachment: fixed;
 }
 
-[data-theme="dark"] body {
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(124, 162, 214, 0.12), transparent 42%),
-    radial-gradient(circle at 88% 14%, rgba(121, 180, 150, 0.08), transparent 38%);
+/* Fixiertes Hintergrundbild (iOS- & Android-kompatibel ohne Scroll-Ruckeln) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./bg-monet.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+/* Sanfter Lichtschleier über dem Gemälde */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-veil);
+  pointer-events: none;
 }
 
 .hidden {
@@ -91,9 +109,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top);
 }
@@ -118,7 +136,7 @@ body {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--success));
+  background: linear-gradient(135deg, var(--primary), var(--warning));
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
@@ -179,15 +197,23 @@ body {
 }
 
 .section-title {
-  font-size: 0.98rem;
+  display: inline-block;
+  font-size: 0.95rem;
   font-weight: 700;
-  margin: 22px 0 10px;
+  margin: 20px 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
   color: var(--text);
-  letter-spacing: -0.01em;
 }
 
 .card {
   background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
@@ -232,7 +258,7 @@ textarea {
   padding: 11px 12px;
   border-radius: 11px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface-solid);
   color: var(--text);
   font-size: 0.95rem;
   font-family: inherit;
@@ -327,13 +353,15 @@ textarea {
   gap: 14px;
   text-align: left;
   background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 16px;
   color: var(--text);
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.1s ease, border-color 0.15s ease;
 }
 
 .mode-card:hover {
@@ -346,7 +374,7 @@ textarea {
 
 .mode-card.primary-mode {
   border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-  background: linear-gradient(135deg, var(--surface) 58%, var(--primary-soft));
+  background: linear-gradient(135deg, var(--surface) 52%, rgba(59, 113, 173, 0.20));
 }
 
 .mode-card.error-mode .mode-icon {
@@ -354,7 +382,7 @@ textarea {
 }
 
 .mode-card.exam-mode .mode-icon {
-  background: var(--iris-soft);
+  background: var(--warning-soft);
 }
 
 .mode-icon {
@@ -387,7 +415,13 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
 }
 
 .text-btn {
@@ -397,7 +431,7 @@ textarea {
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  padding: 6px 0;
+  padding: 4px 0;
 }
 
 .quiz-counter {
@@ -443,7 +477,7 @@ textarea {
 }
 
 .code-block {
-  background: var(--bg);
+  background: var(--surface-solid);
   border: 1px solid var(--border);
   border-radius: 11px;
   padding: 12px;
@@ -475,7 +509,7 @@ textarea {
   padding: 12px 14px;
   border-radius: 13px;
   border: 1.5px solid var(--border);
-  background: var(--bg);
+  background: var(--surface-solid);
   color: var(--text);
   font-size: 0.96rem;
   cursor: pointer;
@@ -510,7 +544,7 @@ textarea {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
   display: grid;
   place-items: center;
@@ -559,7 +593,7 @@ textarea {
   padding: 14px;
   border-radius: 13px;
   border-left: 4px solid var(--primary);
-  background: var(--surface-alt);
+  background: var(--surface-solid);
 }
 
 .feedback-box.is-correct {
@@ -611,6 +645,7 @@ textarea {
 .btn-primary {
   background: var(--primary);
   color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 113, 173, 0.25);
 }
 
 .btn-primary:hover {
@@ -618,13 +653,13 @@ textarea {
 }
 
 .btn-secondary {
-  background: var(--surface-alt);
+  background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--border);
 }
 
 .btn-danger-outline {
-  background: transparent;
+  background: var(--surface-solid);
   color: var(--danger);
   border: 1px solid var(--danger);
 }
@@ -725,6 +760,8 @@ textarea {
 
 .review-item {
   background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-left: 4px solid var(--success);
   border-radius: var(--radius);
@@ -745,6 +782,8 @@ textarea {
 
 .chapter-stat-card {
   background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px;
@@ -792,8 +831,8 @@ textarea {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(37, 48, 61, 0.45);
-  backdrop-filter: blur(3px);
+  background: rgba(31, 45, 61, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .modal-content {
@@ -801,6 +840,7 @@ textarea {
   z-index: 1;
   width: 100%;
   max-width: 440px;
+  background: var(--surface-solid);
 }
 
 .modal-actions {
@@ -817,13 +857,13 @@ textarea {
   left: 50%;
   transform: translateX(-50%);
   background: var(--text);
-  color: var(--surface);
+  color: var(--surface-solid);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 0.87rem;
   font-weight: 600;
   z-index: 60;
-  box-shadow: 0 4px 16px rgba(37, 48, 61, 0.25);
+  box-shadow: 0 4px 16px rgba(31, 45, 61, 0.25);
   white-space: nowrap;
 }
 
@@ -834,9 +874,9 @@ textarea {
   left: 0;
   right: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
