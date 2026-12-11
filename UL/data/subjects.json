@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Regelungstechnik",
+    "file": "data/regelungstechnik.json"
+  },
+  {
+    "name": "Signalverarbeitung",
+    "file": "data/signalverarbeitung.json"
+  }
+]
