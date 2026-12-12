@@ -1,0 +1,2355 @@
+{
+  "subject": "Microcomputer",
+  "questions": [
+    {
+      "id": "mc_vhdl_001",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "multiple",
+      "question": "Welche Aussagen über VHDL und Hardwarebeschreibungssprachen (HDLs) treffen zu?",
+      "options": [
+        "VHDL steht für 'VHSIC Hardware Description Language' und dient zur Modellierung von Hardware – nicht als klassische sequenzielle Programmiersprache.",
+        "VHDL ist grundsätzlich nebenläufig (concurrent) und nicht case-sensitive (Groß-/Kleinschreibung spielt keine Rolle).",
+        "Die Dateiendungen .vhd und .vhdl sind technisch identisch; die Verbindung zu Assembler erfolgt über die ISA (Instruction Set Architecture).",
+        "VHDL-Code wird standardmäßig strikt zeilenweise von oben nach unten (sequenziell) ausgeführt; Prozesse werden benötigt, um Nebenläufigkeit zu erzeugen."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "VHDL (VHSIC Hardware Description Language) ist grundsätzlich nebenläufig (concurrent) und case-insensitive. Genau umgekehrt zu Option 4: Ein process dient dazu, sequenzielle Anweisungen innerhalb der sonst nebenläufigen Architecture auszuführen."
+    },
+    {
+      "id": "mc_vhdl_002",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche Zuordnung zwischen Abstraktionsebene (Level of Abstraction) und relevantem Zeitparameter im Hardwaredesign ist korrekt?",
+      "options": [
+        "Functional/Behavioral: Continuous time | RTL: Clock ticks | Gate Level: Gate delays | Layout Level: Path-/Transistor-Delays",
+        "Functional/Behavioral: Clock ticks | RTL: Gate delays | Gate Level: Path delays | Layout Level: Continuous time",
+        "Functional/Behavioral: Gate delays | RTL: Continuous time | Gate Level: Clock ticks | Layout Level: Setup-/Hold-Zeiten",
+        "Functional/Behavioral: Path delays | RTL: Clock ticks | Gate Level: Continuous time | Layout Level: Gate delays"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Auf Functional/Behavioral-Ebene rechnet man in kontinuierlicher Zeit (untimed/continuous), auf Register-Transfer-Ebene (RTL) in Taktzyklen (Clock ticks), auf Gate-Ebene in Gatterlaufzeiten (Gate delays) und auf Layout-/Circuit-Ebene in Pfad- und Transistorverzögerungen."
+    },
+    {
+      "id": "mc_vhdl_003",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Was kennzeichnet die 'Synchronous Design Methodology' auf Register-Transfer-Ebene (RTL) und warum wird sie verwendet?",
+      "options": [
+        "Alle Flip-Flops teilen sich ein gemeinsames Taktsignal (CLK) und ändern ihren Zustand nur synchron zur Taktflanke, wodurch Race-Conditions und falsche Zwischenzustände vermieden werden.",
+        "Jedes Flip-Flop wird vom Ausgang des vorherigen Flip-Flops getaktet (Ripple-Prinzip), um die maximale Taktfrequenz zu verdoppeln.",
+        "Kombinatorische Logikwolken werden durch Latches ohne Taktsignal ersetzt, um den Stromverbrauch zu minimieren.",
+        "Signale werden asynchron über feste Zeitverzögerungen ('after 10 ns') synchronisiert."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei der Synchronous Design Methodology hängen alle Speicherelemente an einem gemeinsamen Takt (CLK). Die längste kombinatorische Laufzeit zwischen zwei Registern bestimmt die maximale Taktfrequenz; Race-Conditions wie bei asynchronen Ripple-Zählern werden vermieden."
+    },
+    {
+      "id": "mc_vhdl_004",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "multiple",
+      "question": "Welche Aussagen zum Gajski-Y-Chart sind korrekt?",
+      "options": [
+        "Es besitzt drei Domänen (Achsen): Behavioral (Verhalten), Structural (Struktur) und Physical/Geometrical (Geometrie/Layout).",
+        "Die fünf Abstraktionsebenen liegen als konzentrische Kreise von außen nach innen: System, Algorithmic, RT, Logic und Circuit Level.",
+        "Synthese ist der Übergang von der Behavioral-Achse zur Structural-Achse; Analyse ist der umgekehrte Weg von Struktur zu Verhalten.",
+        "Top-Down startet innen auf Circuit-Ebene und setzt Standardzellen nach außen hin zusammen."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Im Gajski-Y-Chart gehen die Ebenen von außen (System) nach innen (Circuit). Top-Down startet ganz außen auf System-Level und verfeinert nach innen; Bottom-Up startet innen auf Circuit-/Transistor-Ebene. Meet-in-the-Middle kombiniert beides.",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_005",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Wie werden die fünf Entwurfsprozesse im Gajski-Y-Chart korrekt definiert?",
+      "options": [
+        "Synthesis: Behavioral → Structural | Analysis: Structural → Behavioral | Integration: Structural nach innen (detaillierter) | Abstraction: Structural nach außen (Details verstecken) | Verification: Äquivalenznachweis Verhalten ↔ Struktur",
+        "Synthesis: Structural → Behavioral | Analysis: Behavioral → Structural | Integration: Layout → Behavioral | Abstraction: Behavioral → Circuit | Verification: automatische Layout-Erzeugung",
+        "Synthesis: Physical → Structural | Analysis: Behavioral → Physical | Integration: nur Testbench-Erstellung | Abstraction: Synthese von Gattern | Verification: Taktfrequenzmessung",
+        "Synthesis und Analysis bewegen sich ausschließlich auf der Physical-Achse von außen nach innen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Laut Vorlesungsfolien (Gajski-Y-Chart): Synthesis = Verhalten zu Struktur, Analysis = Struktur zu Verhalten, Integration = detailliertere Komponente einsetzen (auf Structural nach innen bzw. Layout), Abstraction = Implementierungsdetails verbergen (nach außen), Verification = Äquivalenz zwischen Spezifikation und Realisierung prüfen.",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_006",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Zu welcher Domäne und Ebene im Gajski-Y-Chart gehören Boolesche Gleichungen wie $e = a \\oplus b;\\; c = a \\land b$?",
+      "options": [
+        "Behavioral Domain, Logic Level (Bereich 5)",
+        "Structural Domain, RT Level (Bereich 1)",
+        "Physical Domain, Circuit Level",
+        "Behavioral Domain, System Level"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Boolesche Gleichungen beschreiben das logische Verhalten ohne konkrete Verschaltung einzelner Hardware-Instanzen → Behavioral Domain auf Logic Level (in der E-Klausur 2024: Bereich 5).",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_007",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Ein Schaltbild zeigt einen Volladdierer, aufgebaut durch Verschaltung von zwei Halbaddierern (HA) und einem ODER-Gatter. Zu welcher Domäne und Ebene im Gajski-Y-Chart wird dies im Klausur-Kontext zugeordnet?",
+      "options": [
+        "Structural Domain, RT-Level (Bereich 1 – zusammengesetzte Funktionsblöcke wie HA verschaltet)",
+        "Behavioral Domain, Algorithmic Level",
+        "Physical Domain, Logic Level",
+        "Behavioral Domain, Circuit Level"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Da zusammengesetzte Funktionsblöcke (Halbaddierer-Module) strukturell miteinander verschaltet sind, liegt die Darstellung auf der Structural-Achse im RT-Level (Bereich 1 in der E-Klausur 2021; reine Einzelgatter lägen eine Stufe weiter innen auf Logic Level).",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_008",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Was beschreiben Entity, Architecture und ein Entity-Architecture-Paar in VHDL?",
+      "options": [
+        "Die Entity beschreibt die äußere Schnittstelle (Ports, Richtung, Datentyp), die Architecture das innere Verhalten bzw. die Struktur; eine Entity kann mehrere Architectures besitzen.",
+        "Die Architecture definiert die äußeren Pins (Black Box), während die Entity den internen Schaltplan implementiert.",
+        "Jede Entity darf im gesamten Projekt immer nur exakt eine einzige Architecture besitzen.",
+        "Entity und Architecture dürfen nur in Testbenches verwendet werden und sind nicht synthetisierbar."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Entity ist die Black-Box-Schnittstelle (Pins/Ports), die Architecture beschreibt die interne Realisierung (Verhalten oder Struktur). Eine Entity kann mehrere Architectures haben (z. B. Behavioral vs. Structural), die über ihren Namen oder eine configuration zugeordnet werden.",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_009",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "multiple",
+      "question": "Was unterscheidet 'resolved' (`std_logic`) von 'unresolved' (`std_ulogic`) Datentypen in VHDL, und wofür wird `std_logic` benötigt?",
+      "options": [
+        "`std_ulogic` ist unresolved: Ein Signal darf nur genau einen Treiber haben; mehrere Treiber erzeugen einen Fehler.",
+        "`std_logic` ist resolved: Mehrere Treiber sind erlaubt, eine Resolution Function (Tabelle) ermittelt den resultierenden Signalwert.",
+        "Mit `std_logic` lassen sich bidirektionale Tri-State-Datenbusse (`inout`) realisieren.",
+        "`std_ulogic` besitzt nur die zwei Werte `'0'` und `'1'`, während `std_logic` neun Werte hat."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Beide Typen (`std_ulogic` und `std_logic`) gehören zum 9-wertigen IEEE-1164-System! Der Unterschied liegt ausschließlich darin, dass `std_logic` eine Resolution Function besitzt und daher mehrere Treiber (z. B. auf einem Tri-State-Bus) auflösen kann.",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_010",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche 9 Werte umfasst der Datentyp `std_logic` (IEEE 1164) und was bedeuten `'U'`, `'X'`, `'Z'` und `'H'`?",
+      "options": [
+        "`'U'` (Uninitialized), `'X'` (Forcing Unknown/Konflikt), `'0'`, `'1'`, `'Z'` (High Impedance), `'W'` (Weak Unknown), `'L'` (Weak 0), `'H'` (Weak 1/Pull-Up), `'-'` (Don't care)",
+        "`'U'` (Undefined), `'X'` (XOR), `'0'`, `'1'`, `'Z'` (Zero), `'W'` (Write), `'L'` (Low), `'H'` (High), `'-'` (Minus)",
+        "`'U'` (Up), `'X'` (Error), `'0'`, `'1'`, `'Z'` (Impedance), `'P'` (Pull-Up), `'N'` (Null), `'T'` (Tri-State), `'-'` (Ignore)",
+        "`std_logic` hat nur 4 Werte: `'0'`, `'1'`, `'Z'` und `'X'`."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die 9 IEEE-1164-Werte sind: `'U'` (Default bei Simulationsstart), `'X'` (starker Konflikt wie `'0'` gegen `'1'`), `'0'`, `'1'`, `'Z'` (hochohmig/abgetrennt), `'W'` (schwacher Konflikt), `'L'` (Pull-Down), `'H'` (Pull-Up), `'-'` (Don't care)."
+    },
+    {
+      "id": "mc_vhdl_011",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "In einer Architecture stehen nebenläufig: für `z : std_logic` die Zuweisungen `z <= '0'; z <= 'Z';` und für `y : std_ulogic` die Zuweisungen `y <= '0'; y <= '1';`. Was ist das Ergebnis?",
+      "options": [
+        "`z` erhält den Wert `'0'`; bei `y` entsteht eine Errormeldung.",
+        "`z` erhält den Wert `'Z'`; `y` erhält den Wert `'X'`.",
+        "`z` erhält den Wert `'X'`; `y` erhält den Wert `'1'`.",
+        "Beide Signale erzeugen eine Errormeldung, da parallele Zuweisungen verboten sind."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei `std_logic` (resolved) dominiert der starke Treiber `'0'` über hochohmig `'Z'` → `z = '0'` (wäre es `'0'` gegen `'1'`, ergäbe es `'X'`). Bei `std_ulogic` (unresolved) sind zwei Treiber grundsätzlich verboten → Errormeldung!",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_012",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "In einer Architecture stehen nebenläufig für `z : std_logic` die beiden Zuweisungen `z <= '0';` und `z <= '1';`. Welchen Wert nimmt `z` an?",
+      "options": [
+        "`'X'` (Forcing Unknown – Konflikt zweier gleich starker gegensätzlicher Treiber)",
+        "`'1'` (die zweite Zeile überschreibt die erste)",
+        "`'Z'` (beide Treiber schalten sich ab)",
+        "`'U'` (Uninitialized)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Da Signalzuweisungen direkt in der Architecture nebenläufig (concurrent) sind, treiben beide Zuweisungen gleichzeitig auf `z`. Die Resolution-Tabelle von `std_logic` löst `'0'` gegen `'1'` zum Konfliktwert `'X'` auf."
+    },
+    {
+      "id": "mc_vhdl_013",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche Deklaration ist nötig, damit bei einem 8-Bit `std_logic_vector` das Least Significant Bit (LSB, ganz rechts) den Index 7 hat?",
+      "options": [
+        "`byte_signal : std_logic_vector(0 to 7);`",
+        "`byte_signal : std_logic_vector(7 downto 0);`",
+        "`byte_signal : std_logic_vector(0 to 6);`",
+        "`byte_signal : std_logic_vector(6 downto 0);`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei `(0 to 7)` steht Index 0 ganz links (MSB) und Index 7 ganz rechts (LSB). Bei `(7 downto 0)` ist es umgekehrt: Index 7 ist das MSB links und Index 0 das LSB rechts. Zudem unterscheidet sich `std_ulogic_vector(5 downto 0)` von `std_logic_vector(0 to 5)` sowohl in der Resolution als auch in der Bit-Reihenfolge!",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_014",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Gegeben sei `A : std_logic_vector(7 downto 0);` und `B : std_logic_vector(0 to 7);`. Was ergibt `(0 => '1', others => '0')` jeweils für `A` und `B`?",
+      "options": [
+        "Für `A`: `\"00000001\"` (Index 0 ist rechts), für `B`: `\"10000000\"` (Index 0 ist links).",
+        "Für beide ergibt sich `\"00000001\"`.",
+        "Für `A`: `\"10000000\"`, für `B`: `\"00000001\"`.",
+        "Der Ausdruck ist syntaktisch ungültig, da `others` nicht mit Index-Angaben kombiniert werden darf."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei `downto` sitzt Index 0 ganz rechts (LSB → `\"00000001\"`), bei `to` sitzt Index 0 ganz links (MSB → `\"10000000\"`). Merke außerdem: Einzelbit `A(i)` ist `std_logic` (`'1'`), ein Bereich `A(3 downto 2)` ist `std_logic_vector` (`\"01\"`)."
+    },
+    {
+      "id": "mc_vhdl_015",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Wozu dient ein VHDL-Package und wie wird es in eine andere Datei eingebunden?",
+      "options": [
+        "Es bündelt wiederverwendbare Deklarationen (Types, Constants, Components, Functions, Procedures) in Package Declaration + optionalem Body; Einbindung z. B. über `use work.myPack.all;`.",
+        "Es ersetzt die Entity eines Designs und dient ausschließlich zum Kompilieren von C-Code in VHDL.",
+        "Es ist ein spezieller Hardware-Speicherblock (ROM), der nur innerhalb eines `process` deklariert werden darf.",
+        "Es kann nur für Testbenches genutzt werden und wird mit `include <myPack.vhd>` eingebunden."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein VHDL-Package funktioniert ähnlich wie eine Header-Datei in C: Es sammelt wiederverwendbare Deklarationen (z. B. `component`-Deklarationen, Typen, Konstanten) und wird per `use work.<Name>.all;` eingebunden."
+    },
+    {
+      "id": "mc_vhdl_016",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Was ist beim nebenläufigen `with-select`-Statement in VHDL zwingend zu beachten?",
+      "options": [
+        "Es müssen alle möglichen Kombinationen des Auswahl-Signals abgedeckt werden – bei `std_logic` ($9^n$ Werte) daher in der Praxis immer mit einem `when others`-Zweig.",
+        "`with-select` darf ausschließlich innerhalb eines `process` verwendet werden.",
+        "Es deckt automatisch nicht genannte Fälle ab, sodass `when others` verboten ist.",
+        "Es funktioniert nur für den Datentyp `integer`, nicht für `std_logic_vector`."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`with-select` ist die nebenläufige (concurrent) Variante eines `case`-Statements. Da `std_logic` 9 Werte pro Bit hat ($9^n$ Kombinationen), reicht die Angabe von `'0'`/`'1'`-Kombinationen nicht aus – es wird zwingend ein `when others`-Zweig benötigt."
+    },
+    {
+      "id": "mc_vhdl_017",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "multiple",
+      "question": "Welche Aussagen zum `assert`-Statement in VHDL sind korrekt?",
+      "options": [
+        "Die Meldung (`report`) wird ausgegeben, wenn die geprüfte boolesche Bedingung `FALSE` ist.",
+        "Die vier Severity-Level sind `note`, `warning`, `error` und `failure` (wobei `failure` die Simulation sofort stoppt).",
+        "Zur Ausgabe eines `std_logic`-Signals im Report-Text nutzt man `std_logic'image(sig)` und den Verkettungsoperator `&`.",
+        "`assert`-Statements werden bei der Synthese automatisch in LED-Anzeigen auf dem FPGA umgewandelt."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`assert (BEDINGUNG) report \"Text\" severity <level>;` löst bei `FALSE` aus. `note`, `warning`, `error`, `failure` sind die 4 Stufen (`failure` stoppt sofort). `assert` dient nur der Simulations-Verifikation, nicht der Synthese!"
+    },
+    {
+      "id": "mc_vhdl_018",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche Aussage zum Aufbau einer VHDL-Testbench und zur Kompilierreihenfolge ist korrekt?",
+      "options": [
+        "Eine Testbench hat eine leere Entity, instanziiert das DUT per `component` und `port map`, und die Kompilierreihenfolge lautet zwingend: 1. `DUT_E`, 2. `DUT_A`, 3. `TB_E`, 4. `TB_A`.",
+        "Die Testbench muss dieselben Ports in ihrer Entity deklarieren wie das DUT, und `DUT_A` wird vor `DUT_E` kompiliert.",
+        "Testbench-Konstrukte wie `wait for 10 ns` und `after` werden genauso in Gatter synthetisiert wie RTL-Code.",
+        "Um eine Instanz eines anderen Entity-Architecture-Paares zu erzeugen, verwendet man das Schlüsselwort `include`."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Eine Entity muss IMMER vor ihrer Architecture kompiliert werden, und das DUT vor der Testbench (`DUT_E → DUT_A → TB_E → TB_A`). Für die Instanziierung braucht man `component` + `port map`. Testbench-Befehle (`wait for`, `after`, `assert`) sind nicht synthetisierbar."
+    },
+    {
+      "id": "mc_vhdl_019",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welcher Betreff-Befehl im VELS E-Learning-System (TU Wien) dient dazu, eine neue Aufgabenstellung inkl. Entity und Behavior-Template anzufordern, und was darf beim Einreichen NICHT geändert werden?",
+      "options": [
+        "`Request Task<N>` fordert die Aufgabe an; die vorgegebene Entity darf NICHT geändert werden (eingereicht wird nur `*_beh.vhdl` über `Result Task<N>`).",
+        "`List Task<N>` fordert die Aufgabe an; sowohl Entity als auch Testbench müssen komplett neu geschrieben werden.",
+        "`Register Task<N>` reicht die Lösung ein; man hat maximal 2 Versuche pro Aufgabe.",
+        "`Question Task<N>` startet die automatische Synthese der Lösung."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VELS-Befehle: `Register` (Anmeldung), `List` (Aufgaben/Deadlines), `Request Task<N>` (Angabe + Entity + Template), `Result Task<N>` + Anhang `*_beh.vhdl` (Einreichung, unbegrenzte Versuche; Entity unverändert lassen!), `Question Task<N>` (Frage an Tutoren)."
+    },
+    {
+      "id": "mc_vhdl_020",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "multiple",
+      "question": "Welche Vor- und Nachteile hat die Simulation digitaler Schaltungen?",
+      "options": [
+        "Vorteile: Vermeidung teurer ASIC-Fehlfertigungen ('First time right'), volle Sichtbarkeit interner Signale, gefahrlose 'What-if'-Tests und Regressionstests.",
+        "Nachteile: Hoher Aufwand für Modellierung/Tools, Simulation Mismatch (nie 100 % identisch mit realer Physik) und fehlende automatische Optimierung.",
+        "Vorteil: Ein erfolgreicher Testbench-Durchlauf beweist automatisch, dass die Schaltung unter allen möglichen realen Bedingungen fehlerfrei arbeitet.",
+        "Nachteil: Test-Szenarien müssen vom Entwickler selbst gewählt werden, und große Schaltungen benötigen hohe Rechenzeit."
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Simulation spart enorme Kosten vor der Fertigung und macht alle internen Signale sichtbar, leidet aber unter Simulation Mismatch (reale Physik/EMV/Temperatur) und deckt nur die selbst gewählten Testfälle ab (kein formaler Vollständigkeitsbeweis)."
+    },
+    {
+      "id": "mc_vhdl_021",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Welches Model of Computation (MoC) verwendet VHDL, und worin liegt der Vorteil gegenüber Timed Data Flow (TDF)?",
+      "options": [
+        "VHDL nutzt ein Discrete-Event-MoC (DE): Es berechnet das Modell nur zu diskreten Zeitpunkten, an denen Signaländerungen (Events) in der Event List auftreten – deutlich effizienter und zeitgenauer als periodisches Abtasten bei TDF.",
+        "VHDL nutzt Timed Data Flow (TDF): Alle Signale werden mit fester Schrittweite von 10 ns periodisch abgetastet.",
+        "VHDL nutzt ein kontinuierliches Analog-MoC auf Basis von Differentialgleichungen.",
+        "Im Discrete-Event-MoC läuft die Simulation unendlich weiter, auch wenn die Event List leer ist."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Das Discrete-Event-MoC (DE) sortiert anstehende Signaländerungen chronologisch in die Event List (Pending Event Set). Ändert sich nichts, wird nichts berechnet; ist die Event List leer, endet die Simulation. TDF tastet dagegen starr periodisch ab (unnötige Rechenlast und Zeitungenauigkeit)."
+    },
+    {
+      "id": "mc_vhdl_022",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Was ist die Hauptaufgabe des Delta-Modells (Delta-Zeit $\\delta$) in VHDL?",
+      "options": [
+        "Es garantiert deterministisches Simulationsverhalten bei nebenläufigen Zero-Delay-Zuweisungen, indem Signaländerungen in infinitesimalen virtuellen Schritten (+1δ) erst nach Auswertung aller aktiven Prozesse wirksam werden.",
+        "Es simuliert exakt die realen physikalischen Gatterlaufzeiten in Pikosekunden.",
+        "Es wandelt nebenläufigen VHDL-Code in mehrstufige Pipelining-Hardware um.",
+        "Es ersetzt den Systemtakt (CLK) in synchronen Schaltungen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "WICHTIG: Die Delta-Zeit simuliert KEINE realen Gatterlaufzeiten! Sie führt eine infinitesimale virtuelle Zeitdimension (0 ns Realzeit) ein, damit parallele Hardware auf einer sequenziellen Simulator-CPU unabhängig von der Auswertungsreihenfolge immer deterministisch simuliert wird.",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_023",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Welche der folgenden Aussagen zu einem VHDL-`process` ist NICHT korrekt?",
+      "options": [
+        "Ein `process` muss zwingend eine Sensitivity List als Trigger enthalten.",
+        "Innerhalb eines `process` werden Anweisungen sequenziell abgearbeitet (`if`, `case`, `loop`).",
+        "In einem `process` können sowohl Signale als auch Variablen verwendet werden.",
+        "Jeder `process` wird zu Simulationsbeginn ($t = 0$) einmal initial durchlaufen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein `process` braucht NICHT zwingend eine Sensitivity List – alternativ können `wait`-Statements (`wait on`, `wait until`, `wait for`, `wait;`) verwendet werden. Wichtig: Sensitivity List und `wait`-Statements dürfen im selben Prozess NIEMALS gemischt werden!"
+    },
+    {
+      "id": "mc_vhdl_024",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Haben `P0: process(A, B) begin ... end process;` und `P1: process begin wait on A, B; ... end process;` (mit `wait` am ANFANG!) exakt das gleiche Simulationsverhalten?",
+      "options": [
+        "Nein – P0 wird bei $t = 0$ einmal initial durchlaufen und wartet am Ende; P1 pausiert wegen des `wait` am Anfang sofort bei $t = 0$, ohne den Code initial auszuführen.",
+        "Ja – die Position von `wait on A, B;` innerhalb des Prozesses spielt keine Rolle.",
+        "Nein – P0 ist nur für Testbenches erlaubt, P1 ist der Standard für Synthese.",
+        "Ja – beide überspringen die Ausführung bei $t = 0$."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Klassische E-Klausur-Fangfrage! Eine Sensitivity List entspricht exakt einem `wait on A, B;` ganz am ENDE des Prozesses. Steht `wait on A, B;` am Anfang, fehlt der initiale Durchlauf bei $t = 0$!"
+    },
+    {
+      "id": "mc_vhdl_025",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Vergleiche diese beiden Stimulus-Beschreibungen:\n1) `sig1 <= '0', '1' after 200 ns, '0' after 400 ns;`\n2) `process begin sig1 <= '0'; wait for 200 ns; sig1 <= '1'; wait for 400 ns; sig1 <= '0'; wait; end process;`\nHaben beide das identische zeitliche Verhalten?",
+      "options": [
+        "Nein – in Variante 1 wechselt `sig1` bei 400 ns auf `'0'`, in Variante 2 erst bei 200 ns + 400 ns = 600 ns!",
+        "Ja – beide erzeugen exakt dieselbe Wellenform bis 400 ns.",
+        "Nein – Variante 1 bleibt dauerhaft auf `'1'`, weil nur das erste `after` zählt.",
+        "Nein – Variante 2 wechselt bei 200 ns gar nicht, weil `wait;` am Ende steht."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei der nebenläufigen Zuweisung beziehen sich alle `after`-Zeiten auf denselben Startzeitpunkt ($t = 0$: Wechsel bei 200 ns und 400 ns). Im Prozess addieren sich die `wait for`-Zeiten sequenziell auf ($200\\,\\text{ns} + 400\\,\\text{ns} = 600\\,\\text{ns}$)."
+    },
+    {
+      "id": "mc_vhdl_026",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Was passiert bei der Synthese, wenn in einem rein KOMBINATORISCHEN Prozess (ohne Takt) nicht alle `if`- oder `case`-Zweige einem Ausgangssignal einen Wert zuweisen – und was passiert im Vergleich dazu in einem GETAKTETEN Prozess?",
+      "options": [
+        "Im kombinatorischen Prozess entstehen ungewollte Latches (Inferred Latches); im getakteten Prozess entstehen normale Flip-Flops, die ihren alten Wert behalten.",
+        "In beiden Fällen entstehen ungewollte Latches.",
+        "Im kombinatorischen Prozess werden fehlende Zweige automatisch mit `'0'` belegt; im getakteten Prozess entstehen Latches.",
+        "In beiden Fällen bricht die Synthese mit einem Fatal Error ab."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "E-Klausur-Dauerbrenner! Im kombinatorischen Prozess muss der Ausgang ohne Zuweisung seinen alten Wert halten → Synthesizer baut ein fehleranfälliges Latch. Im getakteten Prozess (`rising_edge(Clk)`) ist das Halten des alten Werts hingegen das normale Verhalten eines Flip-Flops!"
+    },
+    {
+      "id": "mc_vhdl_027",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "multiple",
+      "question": "Welche Maßnahmen gehören zu den goldenen Regeln, um ungewollte Latches in einem rein kombinatorischen VHDL-Prozess zu verhindern?",
+      "options": [
+        "Alle im Prozess gelesenen Eingangssignale in die Sensitivity List aufnehmen.",
+        "Jedem Ausgangssignal am Anfang des Prozesses einen Default-Wert zuweisen oder jeden `if`-Zweig mit `else` und jedes `case` mit `when others =>` vollständig abdecken.",
+        "Das Taktsignal `Clk` zusätzlich in den kombinatorischen Prozess aufnehmen.",
+        "Sicherstellen, dass in jedem möglichen Ausführungszweig allen Ausgängen ein Wert zugewiesen wird."
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Um Inferred Latches in kombinatorischen Prozessen zu verhindern: (1) Alle gelesenen Eingänge in die Sensitivity List, (2) in jedem möglichen Pfad allen Ausgängen einen Wert zuweisen (am einfachsten über Default-Zuweisungen am Prozessanfang + `else` / `when others`)."
+    },
+    {
+      "id": "mc_vhdl_028",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Welche Signale gehören in die Sensitivity List eines getakteten D-Flip-Flop-Prozesses (oder des `p_seq`-Prozesses einer FSM) mit asynchronem Reset?",
+      "options": [
+        "Ausschließlich Takt und Reset (`Clk, reset`) – NICHT die Dateneingänge (`D` oder `next_state`).",
+        "Takt, Reset und alle Dateneingänge (`Clk, reset, D`).",
+        "Nur der Dateneingang `D`.",
+        "Gar keine Signale, da Flip-Flops immer `wait for 10 ns` nutzen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein Flip-Flop mit asynchronem Reset reagiert ausschließlich auf eine Änderung von `reset` oder auf die aktive Taktflanke von `Clk`. Änderungen am Dateneingang `D` zwischen den Taktflanken dürfen den Prozess nicht auslösen."
+    },
+    {
+      "id": "mc_vhdl_029",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Was ist ein LFSR (Linear Feedback Shift Register)?",
+      "options": [
+        "Ein Schieberegister zur Erzeugung von Pseudozufallszahlen, bei dem ausgewählte Bitpositionen (Taps gemäß Rückkopplungspolynom) über XOR-Gatter verknüpft und an den Eingang rückgekoppelt werden.",
+        "Ein spezieller Cache-Speicher, der nach dem Least-Frequently-Used-Prinzip arbeitet.",
+        "Ein analoges Tiefpassfilter zur Glättung von PWM-Signalen.",
+        "Ein asynchroner Bus-Multiplexer zur Adressierung von ROM-Blöcken."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein LFSR (Linear Feedback Shift Register) erzeugt deterministische Pseudozufallsfolgen, indem definierte Tap-Positionen eines Schieberegisters per XOR an den Eingang zurückgeführt werden."
+    },
+    {
+      "id": "mc_vhdl_030",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Welche Aussage zu Typkonvertierungen mit dem Package `ieee.numeric_std` ist korrekt?",
+      "options": [
+        "`to_integer(unsigned(vec))` benötigt keine Längenangabe (da der Vektor seine Bitbreite kennt); bei `to_signed(int, len)` und `to_unsigned(int, len)` MUSS die Bitbreite angegeben werden.",
+        "`integer` enthält in VHDL seine exakte Bitbreite, daher muss bei `to_integer(sig, len)` immer die Bitbreite angegeben werden.",
+        "Ein `std_logic_vector` kann direkt über `to_integer(vec)` ohne Umweg über `signed`/`unsigned` konvertiert werden.",
+        "Zwischen `std_logic_vector` und `unsigned` ist eine Funktion `to_unsigned(vec, 8)` erforderlich."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Typkonvertierungen innerhalb der Array-Typen (`signed(vec)`, `unsigned(vec)`, `std_logic_vector(u)`) brauchen keine Länge. Zwischen `signed`/`unsigned` und `integer`: `to_integer(u)` ohne Länge, `to_unsigned(i, len)` / `to_signed(i, len)` MIT Länge. Direkt von `std_logic_vector` zu `integer` geht nicht!"
+    },
+    {
+      "id": "mc_vhdl_031",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Wie wird ein RAM-Array korrekt über ein Adresssignal `signal sig_adr : std_logic_vector(7 downto 0);` adressiert?",
+      "options": [
+        "`ram(to_integer(unsigned(sig_adr)))`",
+        "`ram(to_integer(sig_adr))`",
+        "`ram(unsigned(sig_adr))`",
+        "`ram(to_unsigned(sig_adr, 8))`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Array-Indizes in VHDL müssen vom Typ `integer` sein. Da `std_logic_vector` nicht direkt nach `integer` konvertiert werden kann, geht man über `unsigned(...)` → `ram(to_integer(unsigned(sig_adr)))`."
+    },
+    {
+      "id": "mc_vhdl_032",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Worin unterscheiden sich Signale (`<=`) und Variablen (`:=`) in VHDL?",
+      "options": [
+        "Signale existieren in Entity/Architecture/Package und übernehmen neue Werte erst nach einem Delta-Zyklus; Variablen existieren nur lokal in Prozessen/Prozeduren/Funktionen und übernehmen neue Werte sofort.",
+        "Signale übernehmen neue Werte sofort innerhalb der aktuellen Zeile; Variablen erst am Ende des Prozesses.",
+        "Normale Variablen können direkt in der Architecture (außerhalb eines Prozesses) deklariert werden, Signale hingegen nur innerhalb eines Prozesses.",
+        "Beide verwenden den Zuweisungsoperator `=` und unterscheiden sich nur in der Namenskonvention."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Signale (`<=`) modellieren Hardware-Leitungen (Delta-Delay, Deklaration außerhalb von Prozessen). Variablen (`:=`) sind lokal in Prozessen/Prozeduren/Funktionen und werden sofort ohne Delta-Delay aktualisiert. (Signale im Prozess oder normale Variablen direkt in der Architecture sind syntaktisch FALSCH!)"
+    },
+    {
+      "id": "mc_vhdl_033",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Was unterscheidet eine VHDL-`procedure` von einem VHDL-`process`?",
+      "options": [
+        "Eine `procedure` kann in Architecture, Package oder Prozess-Deklaration stehen und wird nur bei explizitem Aufruf von Anfang bis Ende ausgeführt; ein `process` steht nur im Architecture-Body und startet/pausiert über Sensitivity List oder `wait`.",
+        "Eine `procedure` läuft permanent nebenläufig im Hintergrund, während ein `process` nur einmalig manuell aufgerufen wird.",
+        "Innerhalb einer `procedure` dürfen keine anderen Prozeduren aufgerufen werden.",
+        "Beide Begriffe sind in VHDL exakte Synonyme."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Prozeduren kapseln wiederkehrende sequenzielle Abläufe (z. B. serieller Datentransfer in einer Testbench) und werden explizit aufgerufen (dürfen auch weitere Prozeduren aufrufen). Prozesse sitzen im Architecture-Body und laufen ereignisgesteuert nebenläufig."
+    },
+    {
+      "id": "mc_vhdl_034",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "multiple",
+      "question": "Welche Aussagen zu Finite State Machines (FSMs: Mealy vs. Moore) und ihrer VHDL-Implementierung treffen zu?",
+      "options": [
+        "Formal ist eine FSM ein 6-Tupel $M = (Q, \\Sigma, \\Delta, \\delta, \\lambda, q^0)$.",
+        "Beim Moore-Automaten hängt der Ausgang nur vom aktuellen Zustand ab ($\\lambda: Q \\to \\Delta$); beim Mealy-Automaten zusätzlich von den aktuellen Eingängen ($\\lambda: Q \\times \\Sigma \\to \\Delta$).",
+        "Im typischen 2-Prozess-VHDL-Modell realisiert `p_seq` (getaktet, Sensitivity List `clk, reset`) das Zustandsregister und `p_comb` (Sensitivity List `state` + alle Eingänge) die Übergangs- und Ausgangslogik.",
+        "Ein Mealy-Automat hat gegenüber einem Moore-Automaten immer mehr Zustände und ist immun gegen Glitches am Ausgang."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Genau umgekehrt zu Option 4: Ein Mealy-Automat benötigt oft WENIGER Zustände und reagiert schneller auf Eingangsänderungen, ist aber anfälliger für Glitches am Ausgang (außer als synchroner Mealy mit gepufferten Ausgängen im `p_seq`).",
+      "important": true
+    },
+    {
+      "id": "mc_vhdl_035",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Welche Elemente müssen in der Sensitivity List des kombinatorischen Prozesses `p_comb` einer FSM stehen?",
+      "options": [
+        "State-Signale und alle gelesenen Input-Signale (`sig_state, E, ...`).",
+        "Ausschließlich Takt und Reset (`clk, reset`).",
+        "Ausschließlich das `sig_next_state`-Signal.",
+        "Alle Ausgangssignale (`A, ...`)."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In einem kombinatorischen Prozess müssen alle gelesenen Signale in der Sensitivity List stehen – bei einer FSM sind das der aktuelle Zustand (`sig_state`) und alle relevanten Eingänge."
+    },
+    {
+      "id": "mc_vhdl_036",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Was ist der Unterschied zwischen `type` und `subtype` in VHDL?",
+      "options": [
+        "`type` erzeugt einen neuen, inkompatiblen Datentyp (erfordert explizite Typkonvertierung); `subtype` schränkt lediglich den Wertebereich seines Basistyps ein (direkte Zuweisungen mit dem Basistyp sind legal, z. B. `natural`, `positive`).",
+        "`subtype` erzeugt einen komplett inkompatiblen Typ, während `type` immer zu `integer` kompatibel ist.",
+        "`subtype` kann nur für `std_logic` verwendet werden, nicht für `integer`.",
+        "Es gibt keinen funktionalen Unterschied; `subtype` ist lediglich veraltete Syntax."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`subtype` (wie die vordefinierten Typen `natural` = `0..high` und `positive` = `1..high`) ist kompatibel zu seinem Basistyp und begrenzt nur den erlaubten Bereich. Ein eigener `type` ist streng getrennt."
+    },
+    {
+      "id": "mc_vhdl_037",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Gegeben seien `subtype number_t is integer range 0 to 100;` (`var_1 : number_t`) und `subtype word_t is std_logic_vector(2 downto 0);` (`var_2 : word_t`). Welche Zuweisung ist gültig?",
+      "options": [
+        "`var_2 := \"101\";`",
+        "`var_1 := 560;`",
+        "`var_1 := '5';`",
+        "`var_2 := 111;`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "`\"101\"` ist ein gültiger 3-Bit-Vektor in doppelten Anführungszeichen. `560` überschreitet `0..100`, `'5'` ist ein Zeichenliteral statt Integer, und `111` ohne doppelte Anführungszeichen ist ein Integer statt `std_logic_vector`."
+    },
+    {
+      "id": "mc_vhdl_038",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Welche vier Port-Modi gibt es in VHDL, und wann muss ein RAM mit bidirektionalem `inout`-Datenbus seine Ausgangstreiber auf hochohmig `(others => 'Z')` setzen?",
+      "options": [
+        "Modi: `in`, `out`, `buffer`, `inout`. Der RAM muss den Bus auf `'Z'` setzen, wenn ein **Schreibzugriff** von außen auf den Speicher erfolgt (`oe = '0'`), damit kein Buskonflikt (`'X'`) entsteht.",
+        "Modi: `in`, `out`, `read`, `write`. Der RAM setzt den Bus auf `'Z'`, wenn Daten aus dem Speicher gelesen werden.",
+        "Modi: `in`, `out`, `buffer`, `inout`. Ein `inout`-Port darf problemlos mit dem unresolved Typ `std_ulogic` deklariert werden.",
+        "Modi: `in`, `out`, `static`, `dynamic`. Bei `inout` übernimmt der Synthesizer automatisch alle Konflikte ohne `'Z'`."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die 4 Port-Modi sind `in`, `out`, `buffer` (intern schreib- und lesbar) und `inout` (bidirektional, erfordert resolved `std_logic`). Schreibt eine externe Komponente in den RAM (Schreibzugriff, `oe = '0'`), muss der RAM seinen Treiber per `data <= (others => 'Z');` abtrennen!"
+    },
+    {
+      "id": "mc_vhdl_039",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Wie wird bei einem 2D-Speicher in VHDL (`type NIBBLE is array (3 downto 0) of std_ulogic; type MEM is array (0 to 7) of NIBBLE; variable MEM8X4 : MEM;`) korrekt auf ein ganzes Wort bzw. ein einzelnes Bit zugegriffen?",
+      "options": [
+        "Wortzugriff: `MEM8X4(5) := \"0110\";` | Einzelbit-Zugriff: `MEM8X4(6)(0) := '0';`",
+        "Wortzugriff: `MEM8X4[5] := '0110';` | Einzelbit-Zugriff: `MEM8X4[6, 0] := \"0\";`",
+        "Wortzugriff: `MEM8X4(5) <= '0110';` | Einzelbit-Zugriff: `MEM8X4(6, 0) := '0';`",
+        "In VHDL sind Arrays aus Arrays ('Array of Array') syntaktisch verboten."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei einem 'Array of Array' erfolgt der Zugriff über geschachtelte runde Klammern: `MEM8X4(5)` adressiert das gesamte 4-Bit-Wort (`\"0110\"`), und `MEM8X4(6)(0)` adressiert Bit 0 von Wort 6 (`'0'`)."
+    },
+    {
+      "id": "mc_code_001",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur] Schreibe die vollständige VHDL-Entity namens `DUT` für einen Schaltblock mit zwei Eingängen `a`, `b` und zwei Ausgängen `c`, `d` (alle vom Typ `std_logic`).",
+      "solutionCode": "entity DUT is\n  port (\n    a : in  std_logic;\n    b : in  std_logic;\n    c : out std_logic;\n    d : out std_logic\n  );\nend entity DUT;",
+      "explanation": "Die Entity beschreibt die äußere Black-Box-Schnittstelle. Achte auf das fehlende Semikolon nach dem letzten Port (`d`) vor der schließenden Klammer `)` und auf die korrekten Richtungen `in` / `out`.",
+      "important": true
+    },
+    {
+      "id": "mc_code_002",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL] Schreibe ein vollständiges, syntaktisch korrektes Entity-Architecture-Paar für ein 2-Eingangs-UND-Gatter (`my_and`) mit `std_logic`-Ports `a`, `b` und `y` (inkl. Library-Einbindung).",
+      "solutionCode": "library ieee;\nuse ieee.std_logic_1164.all;\n\nentity my_and is\n  port (\n    a, b : in  std_logic;\n    y    : out std_logic\n  );\nend entity my_and;\n\narchitecture rtl of my_and is\nbegin\n  y <= a and b;\nend architecture rtl;",
+      "explanation": "Die Entity deklariert die Schnittstelle, die Architecture `rtl` implementiert das Verhalten über eine nebenläufige Signalzuweisung (`<=`). Zusammen bilden sie ein Entity-Architecture-Paar.",
+      "important": true
+    },
+    {
+      "id": "mc_code_003",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur] Vervollständige das Testbench-Code-Segment für eine Komponente `myLogic` (Ports: `inp_i : in std_logic`, `outp_o : out std_logic`). Deklariere zwei interne Signale `sig1`, `sig2`, instanziiere das `DUT` per `port map` und erzeuge einen nebenläufigen Stimulus für `sig1`, der bei $t=0$ mit `'0'` startet und nach je 100 ns dreimal seinen Zustand wechselt.",
+      "solutionCode": "architecture tb of testbench is\n  component myLogic is\n    port (\n      inp_i  : in  std_logic;\n      outp_o : out std_logic\n    );\n  end component;\n\n  signal sig1, sig2 : std_logic;\nbegin\n  DUT: myLogic\n    port map (\n      inp_i  => sig1,\n      outp_o => sig2\n    );\n\n  sig1 <= '0', '1' after 100 ns, '0' after 200 ns, '1' after 300 ns;\nend architecture tb;",
+      "explanation": "Beachte die Pfeilrichtung in `port map`: `Formal_Port => Lokales_Signal`. Bei der nebenläufigen `after`-Zuweisung beziehen sich alle Zeitangaben absolut auf $t = 0$ (100 ns, 200 ns, 300 ns).",
+      "important": true
+    },
+    {
+      "id": "mc_code_004",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Folie 06] Schreibe einen getakteten VHDL-Prozess `DFF` für ein D-Flip-Flop (`D`, `Q`, `Clk`, `reset`) mit aktiv-hohem, asynchronem Reset (`reset = '1'`). Achte genau auf die Sensitivity List!",
+      "solutionCode": "DFF: process(Clk, reset)\nbegin\n  if reset = '1' then\n    Q <= '0';\n  elsif rising_edge(Clk) then  -- alternativ: (Clk'event and Clk = '1')\n    Q <= D;\n  end if;\nend process DFF;",
+      "explanation": "In der Sensitivity List stehen NUR `Clk` und `reset` (NICHT `D`!). Der asynchrone Reset wird zuerst vor `rising_edge(Clk)` abgefragt, damit er unabhängig vom Takt sofort wirkt."
+    },
+    {
+      "id": "mc_code_005",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Folie 06] Korrigiere den folgenden kombinatorischen Prozess so, dass bei der Synthese KEIN ungewolltes Latch (Inferred Latch) entsteht, und begründe kurz.",
+      "solutionCode": "-- Korrigierter kombinatorischer Prozess (ohne Latch):\ncomb_proc: process(D, En)\nbegin\n  Q <= '0';              -- Default-Zuweisung (oder expliziter else-Zweig)\n  if En = '1' then\n    Q <= D;\n  end if;\nend process comb_proc;",
+      "explanation": "Im Original fehlte der `else`-Zweig für `En /= '1'`, weshalb `Q` seinen alten Wert hätte speichern müssen (Latch!). Durch eine Default-Zuweisung am Prozessanfang (oder einen expliziten `else Q <= '0';`-Zweig) sowie vollständige Sensitivity List (`D, En`) wird ein Latch sicher verhindert.",
+      "code": "-- Fehlerhaft (erzeugt ungewolltes Latch!):\ncomb_proc: process(D, En)\nbegin\n  if En = '1' then\n    Q <= D;\n  end if;\nend process comb_proc;"
+    },
+    {
+      "id": "mc_code_006",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur 2024] Schreibe den kombinatorischen Prozess `p_comb` für folgenden Mealy-Automaten (Zustände `S1`, `S2`; Eingang `E`, Ausgang `A`, Zustandssignale `sig_state`, `sig_next_state`):\n• In `S1`: bei `E='0'` → Folgezustand `S2`, `A='0'`; bei `E='1'` → Folgezustand `S1`, `A='1'`.\n• In `S2`: bei `E='0'` → Folgezustand `S1`, `A='1'`; bei `E='1'` → Folgezustand `S1`, `A='0'`.",
+      "solutionCode": "p_comb: process (sig_state, E)\nbegin\n  case sig_state is\n    when S1 =>\n      if (E = '0') then\n        sig_next_state <= S2;\n        A <= '0';\n      else\n        sig_next_state <= S1;\n        A <= '1';\n      end if;\n\n    when S2 =>\n      if (E = '0') then\n        sig_next_state <= S1;\n        A <= '1';\n      else\n        sig_next_state <= S1;\n        A <= '0';\n      end if;\n  end case;\nend process p_comb;",
+      "explanation": "In `p_comb` stehen `sig_state` und der Eingang `E` in der Sensitivity List. Da es ein Mealy-Automat ist, wird der Ausgang `A` innerhalb der `if (E = ...)`-Zweige in Abhängigkeit von Zustand UND Eingang gesetzt.",
+      "important": true
+    },
+    {
+      "id": "mc_code_007",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur 2023] Schreibe den kombinatorischen Prozess `p_comb` für folgenden Mealy-Automaten (`S1`, `S2`, Eingang `E`, Ausgang `A`):\n• In `S1`: `0/1` → `S2`, `1/0` → `S2`\n• In `S2`: `0/0` → `S1`, `1/1` → `S2`",
+      "solutionCode": "p_comb: process (sig_state, E)\nbegin\n  case sig_state is\n    when S1 =>\n      if (E = '0') then\n        sig_next_state <= S2;\n        A <= '1';\n      else\n        sig_next_state <= S2;\n        A <= '0';\n      end if;\n\n    when S2 =>\n      if (E = '0') then\n        sig_next_state <= S1;\n        A <= '0';\n      else\n        sig_next_state <= S2;\n        A <= '1';\n      end if;\n  end case;\nend process p_comb;",
+      "explanation": "Notation am Zustandsübergang `Eingang / Ausgang`: z. B. `0/1` bedeutet `E = '0'` liefert `A <= '1'`. Beachte, dass in jedem Zweig sowohl `sig_next_state` als auch `A` zugewiesen werden (keine Latches!).",
+      "important": true
+    },
+    {
+      "id": "mc_code_008",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Folie 08] Skizziere das vollständige 2-Prozess-VHDL-Grundgerüst einer FSM mit Aufzählungstyp `state_t` (`S_start, S_direct, S_invert`), Speicherprozess `p_seq` (asynchroner Reset) und kombinatorischem Prozess `p_comb`.",
+      "solutionCode": "architecture rtl of my_fsm is\n  type state_t is (S_start, S_direct, S_invert);\n  signal state, next_state : state_t;\nbegin\n  -- 1. Getakteter Prozess: Zustandsregister\n  p_seq: process(clk, reset)\n  begin\n    if reset = '1' then\n      state <= S_start;\n    elsif rising_edge(clk) then\n      state <= next_state;\n    end if;\n  end process p_seq;\n\n  -- 2. Kombinatorischer Prozess: Übergangs- & Ausgangslogik\n  p_comb: process(state, din)\n  begin\n    next_state <= state; -- Default gegen Latches\n    dout       <= '0';\n    case state is\n      when S_start =>\n        -- Übergänge & Ausgänge definieren\n      when S_direct =>\n        -- ...\n      when S_invert =>\n        -- ...\n    end case;\n  end process p_comb;\nend architecture rtl;",
+      "explanation": "Das 2-Prozess-Modell trennt sauber zwischen getaktetem Speicher (`p_seq` mit `clk, reset`) und reiner Kombinatorik (`p_comb` mit `state` + allen Eingängen). Default-Zuweisungen am Anfang von `p_comb` verhindern Latches zuverlässig."
+    },
+    {
+      "id": "mc_code_009",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Klausur 2022] Ersetze den folgenden Prozess `proc1` mit Sensitivity List durch einen verhaltensidentischen Prozess `proc2` mit `wait`-Statement (Pseudocode).",
+      "solutionCode": "proc2: process\nbegin\n  -- exakt derselbe sequenzielle Code wie in proc1\n  y <= not A_IN;\n  wait on A_IN;   -- MUSS ganz am ENDE stehen!\nend process proc2;",
+      "explanation": "Ein Prozess mit Sensitivity List wird bei $t = 0$ einmal initial durchlaufen und wartet implizit am ENDE auf eine Änderung von `A_IN`. Stünde `wait on A_IN;` am Anfang, wäre das Verhalten bei $t = 0$ verschieden!",
+      "code": "proc1: process(A_IN)\nbegin\n  y <= not A_IN;\nend process proc1;"
+    },
+    {
+      "id": "mc_code_010",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur 2024 Delta-Zyklen] Gegeben sei eine Zero-Delay-Gatterschaltung:\n• Gatter 1: `A <= '1' and IN;`\n• Gatter 2: `B <= A xor IN;`\n• Gatter 3: `C <= A and B;`\nZum Zeitpunkt $t_0$ gilt `IN = '0'`. Zum Zeitpunkt $t_1$ wechselt `IN` von `'0'` auf `'1'`. Bestimme die Signalwerte `IN, A, B, C` für jeden Delta-Zyklus bis zur Stabilität!",
+      "solutionCode": "Zeitpunkt    | IN | A | B | C | Erläuterung\n-------------+----+---+---+---+-----------------------------------------\nt0           | 0  | 0 | 0 | 0 | Stabiler Ausgangszustand\nt1 + 0*delta | 1  | 0 | 0 | 0 | IN wechselt auf 1 -> Gatter 1 & 2 aktiv\nt1 + 1*delta | 1  | 1 | 1 | 0 | A=1&1=1, B=0 xor 1=1 -> Gatter 2 & 3 aktiv\nt1 + 2*delta | 1  | 1 | 0 | 1 | B=1 xor 1=0, C=1&1=1 (Glitch!) -> Gatter 3 aktiv\nt1 + 3*delta | 1  | 1 | 0 | 0 | C=1&0=0 -> Keine Events mehr, stabil!",
+      "explanation": "Bei $t_1 + 1\\delta$ rechnet das XOR noch mit dem ALTEN `A=0` und dem NEUEN `IN=1` → `B=1`. Dadurch sieht das Ausgangs-AND bei $t_1 + 2\\delta$ kurzzeitig `A=1` und `B=1` → kurzer 1-Delta-Glitch auf `C`, bevor `C` bei $t_1 + 3\\delta$ wieder auf `0` geht!",
+      "important": true
+    },
+    {
+      "id": "mc_code_011",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Klausur 2021 Delta-Zyklen] Gegeben sei eine Zero-Delay-Gatterschaltung:\n• Inverter: `A <= not IN;`\n• NAND: `B <= not (A and '1');`\n• AND: `C <= A and B;`\nVor $t_1$ gilt `IN = '1'`. Zum Zeitpunkt $t_1$ wechselt `IN` von `'1'` auf `'0'`. Bestimme alle Delta-Schritte und die finalen Werte von `A, B, C`!",
+      "solutionCode": "Zeitpunkt    | IN | A | B | C | Erläuterung\n-------------+----+---+---+---+-----------------------------------------\nvor t1       | 1  | 0 | 1 | 0 | A=not(1)=0, B=not(0&1)=1, C=0&1=0\nt1 + 0*delta | 0  | 0 | 1 | 0 | IN wechselt auf 0 -> Inverter aktiv\nt1 + 1*delta | 0  | 1 | 1 | 0 | A=1 -> NAND und AND werden aktiv\nt1 + 2*delta | 0  | 1 | 0 | 1 | B=not(1&1)=0, C=1&1=1 (Glitch!) -> AND aktiv\nt1 + 3*delta | 0  | 1 | 0 | 0 | C=1&0=0 -> stabil! (Final: A=1, B=0, C=0)",
+      "explanation": "Auch hier entsteht bei $t_1 + 2\\delta$ ein typischer Delta-Glitch auf `C`, weil das AND-Gatter gleichzeitig mit dem NAND-Gatter schaltet und noch den alten Wert `B=1` sieht. Erst bei $t_1 + 3\\delta$ pendelt sich `C = 0` ein.",
+      "important": true
+    },
+    {
+      "id": "mc_code_012",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur 2024 & 2021 Simulationsverlauf] Analysiere den folgenden Prozess bei diesen Eingängen: `a_in` ist `'1'` für 0..20 ns, `'0'` für 20..50 ns, `'1'` ab 50 ns; `b_in` ist `'1'` für 0..55 ns, `'0'` ab 55 ns. Bestimme den Verlauf von `c_out` (1) MIT abschließendem `wait;` und (2) OHNE abschließendes `wait;`.",
+      "solutionCode": "(1) MIT abschließendem 'wait;' (E-Klausur 2024):\n- 0..10 ns:  c_out = 'U' (noch keine Zuweisung)\n- t = 10 ns: a_in='1', b_in='1'  => c_out <= '1'\n- t = 20 ns: a_in wechselt auf '0' (wait on a_in) => c_out <= '0'\n- t = 30 ns: (+10 ns) b_in='1'   => c_out <= '1'\n- ab 30 ns:  'wait;' stoppt Prozess für immer => c_out bleibt dauerhaft '1'!\n\n(2) OHNE abschließendes 'wait;' (E-Klausur 2021 – Endlosschleife):\n- 0..30 ns:  wie oben ('U' -> '1' bei 10ns -> '0' bei 20ns -> '1' bei 30ns)\n- t = 40 ns: Neustart + 10 ns: a_in='0', b_in='1' => c_out <= '0'\n- t = 50 ns: a_in wechselt auf '1' (wait on a_in) => c_out <= '1'\n- t = 60 ns: (+10 ns) b_in='0'   => c_out <= '0'",
+      "explanation": "Ein leeres `wait;` am Ende suspendiert den Prozess endgültig. Fehlt es, springt der Simulator am Prozessende wieder an den Anfang (`wait for 10 ns;`), was zu völlig anderen Signalverläufen ab 40 ns führt!",
+      "code": "process\nbegin\n  wait for 10 ns;\n  c_out <= a_in and b_in;\n  wait on a_in;\n  c_out <= a_in;\n  wait for 10 ns;\n  c_out <= b_in;\n  -- Variante 1: mit 'wait;'  |  Variante 2: ohne 'wait;'\nend process;",
+      "important": true
+    },
+    {
+      "id": "mc_code_013",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Folie 10] Schreibe die Deklaration eines 8x4-Bit-RAM-Typs als 2D-Array (`array of array`) sowie die Tri-State-Ansteuerung für einen bidirektionalen `inout`-Datenbus `data : inout std_logic_vector(3 downto 0)` (Lese-/Schreibzugriff mit `oe` und `we` und Adresse `sig_adr : std_logic_vector(2 downto 0)`).",
+      "solutionCode": "type nibble_t is array (3 downto 0) of std_logic;\ntype ram_t    is array (0 to 7) of std_logic_vector(3 downto 0);\nsignal ram    : ram_t;\n\n-- Schreibzugriff in den RAM (getaktet):\np_ram: process(clk)\nbegin\n  if rising_edge(clk) then\n    if we = '1' then\n      ram(to_integer(unsigned(sig_adr))) <= data;\n    end if;\n  end if;\nend process;\n\n-- Bidirektionaler Tri-State-Ausgangstreiber:\ndata <= ram(to_integer(unsigned(sig_adr))) when (oe = '1' and we = '0')\n        else (others => 'Z');",
+      "explanation": "Bei `inout` muss der RAM beim Schreibzugriff (`oe = '0'` / `we = '1'`) zwingend `(others => 'Z')` auf `data` legen, damit der externe Treiber ungestört schreiben kann. Adressierung erfolgt immer über `to_integer(unsigned(sig_adr))`."
+    },
+    {
+      "id": "mc_code_014",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – E-Klausur 2021] Bestimme für die vier Zuweisungen den korrekten Operator (`<=`, `:=`, `=` oder `Error`) bei gegebenen Deklarationen:\n`signal sig1: std_logic; signal sig2: integer;`\n`variable var1: std_logic; variable var2: integer;`",
+      "solutionCode": "var1 := '1';    -- Variable erhält Wert über ':=' (Typ std_logic passt)\nsig1 <= '1';    -- Signal erhält Wert über '<=' (Typ std_logic passt)\nvar2 := 1;      -- Variable erhält Wert über ':=' (Typ integer passt)\nsig2 Error '1'; -- ERROR! sig2 ist integer, aber '1' ist ein std_logic-Literal!",
+      "explanation": "Merksatz: Variablen nutzen IMMER `:=`, Signale nutzen IMMER `<=`, und `=` ist in VHDL ausschließlich der Vergleichsoperator! Außerdem akzeptiert `std_logic` nur Literale in einfachen Anführungszeichen (`'1'`), während `integer` Zahlen ohne Anführungszeichen (`1`) verlangt.",
+      "code": "var1  ___  '1';\nsig1  ___  '1';\nvar2  ___   1;\nsig2  ___  '1';"
+    },
+    {
+      "id": "mc_code_015",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[VHDL – Folie 03] Schreibe (1) einen nebenläufigen 2-zu-1-Multiplexer mittels `with-select` (inkl. `when others`) und (2) ein `assert`-Statement, das prüft, ob `y = '1'` gilt und sonst den aktuellen Wert von `y` als `error` meldet.",
+      "solutionCode": "-- 1) Nebenläufiges with-select (außerhalb eines process):\nwith sel select\n  y <= a when '0',\n       b when '1',\n       'X' when others;\n\n-- 2) Automatische Verifikation in der Testbench:\nassert (y = '1')\n  report \"Fehler: Erwartet y='1', erhalten y=\" & std_logic'image(y)\n  severity error;",
+      "explanation": "Bei `with-select` deckt `when others` die restlichen 7 Werte von `std_logic` (`'U'`, `'X'`, `'Z'`, `'W'`, `'L'`, `'H'`, `'-'`) ab. In `assert` wandelt `std_logic'image(y)` den Signalwert für die String-Verkettung `&` um."
+    },
+    {
+      "id": "mc_code_016",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[Assembly – Pipeline Forwarding] Gib ein kurzes 2-Zeilen-Assembler-Codebeispiel für einen RAW-Data-Hazard an und erkläre genau, wie Hardware-Forwarding (Bypassing) den Pipeline-Stall verhindert.",
+      "solutionCode": "ADD R1, R2, R3   ; berechnet neuen Wert für R1 in der EX-Stufe\nSUB R4, R1, R5   ; liest R1 direkt im nächsten Takt in der EX-Stufe",
+      "explanation": "Ohne Forwarding müsste `SUB` warten, bis `ADD` das Ergebnis in der Writeback-Stufe (WB) in die Registerbank geschrieben hat (2 Stall-Zyklen). Mit Forwarding wird der Wert von `R1` direkt vom Ausgang der ALU (EX/MEM-Pipeline-Register) an den ALU-Eingang für `SUB` weitergeleitet → kein Stall nötig!",
+      "important": true
+    },
+    {
+      "id": "mc_code_017",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[Assembly – Klausur 2022 Loop Unrolling] Vergleiche die beiden Codefragmente auf einer 5-stufigen Pipeline. Welches ist schneller und warum (3 konkrete Gründe)?",
+      "solutionCode": "Code RECHTS (Loop Unrolling) ist DEUTLICH schneller!\n\nBegründung:\n1. Geringere Befehlsanzahl: Rechts nur 5 Befehle insgesamt, links 16 Befehle\n   (1x LD + 5x [ADD, DEC, BNZ] Schleifen-Overhead).\n2. Keine Control Hazards: Rechts gibt es keine Sprünge (BNZ) und damit\n   keine Pipeline-Flushes durch Sprungfehlvorhersagen.\n3. Keine RAW-Data-Hazards: Rechts lesen alle ADD-Befehle nur unveränderte\n   Register (R6, R7) und schreiben R5; links besteht in jedem Durchlauf\n   eine RAW-Abhängigkeit bei R1 zwischen DEC R1 und BNZ LOOP.",
+      "explanation": "Loop Unrolling tauscht etwas größeren Code-Speicher gegen deutlich weniger Instruktionen, eliminiert den Schleifenzähler-Overhead und beseitigt Control- sowie Data-Hazards in der Pipeline.",
+      "code": "-- Links (Schleife):              -- Rechts (Loop Unrolling):\nLD   R1, #5                       ADD R5, R6, R7\nLOOP:                             ADD R5, R6, R7\n  ADD R5, R6, R7                  ADD R5, R6, R7\n  DEC R1                          ADD R5, R6, R7\n  BNZ LOOP                        ADD R5, R6, R7"
+    },
+    {
+      "id": "mc_code_018",
+      "chapter": "4. Code-Aufgaben (VHDL, STM32 & Assembly)",
+      "type": "code",
+      "question": "[STM32 C-Code – E-Klausur] Schreibe die kurzen C-Befehle für folgende drei Standardaufgaben beim STM32:\n1) Pin PA5 per Bit-Operation am ODR toggeln, ohne andere Pins von Port A zu verändern.\n2) Das Update-Flag von `TIM2` mit der LL-Library löschen.\n3) Das Pending-Bit einer `EXTI_Line` mit der Standard-Peripheral-Library löschen.",
+      "solutionCode": "// 1) Pin PA5 toggeln (XOR-Maske auf Bit 5):\nGPIOA->ODR ^= (1 << 5);\n\n// 2) Timer-Update-Flag löschen (LL-Library):\nLL_TIM_ClearFlag_UPDATE(TIM2);\n\n// 3) EXTI-Pending-Bit löschen (SPL):\nEXTI_ClearITPendingBit(EXTI_Line);",
+      "explanation": "XOR (`^=`) mit `1 << 5` invertiert exakt Bit 5 im Output Data Register und lässt alle anderen Bits unverändert. Das Löschen der Interrupt-Pending-Flags am Ende/Anfang einer ISR ist zwingend nötig, da die ISR sonst in einer Endlosschleife ständig erneut aufgerufen wird."
+    },
+    {
+      "id": "mc_stm_001",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Welche Komponenten des STM32F334R8 stammen direkt von ARM und welche von STMicroelectronics?",
+      "options": [
+        "Von ARM: Cortex-M4-Kern (ALU, Register, FPU, Pipeline), NVIC, SysTick, MPU, Debug (SWD/JTAG) & AHB/APB-Buskonzept. Von ST: Peripherien (GPIO, Timer, ADC, UART, SPI, I2C, RCC, Flash).",
+        "Von ARM: GPIO, Timer, ADC und Flash. Von ST: Cortex-M4-Kern und NVIC.",
+        "Der gesamte Chip inklusive aller Peripherien wird komplett von ARM gefertigt.",
+        "Nur der Compiler (Keil) stammt von ARM; der komplette Prozessor stammt von ST."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ARM lizenziert den Core (Cortex-M4) inkl. NVIC, SysTick, MPU und Debug-Einheit. Der Chiphersteller STMicroelectronics ergänzt Flash, SRAM, RCC sowie alle anwendungsspezifischen Peripherien."
+    },
+    {
+      "id": "mc_stm_002",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Wie ist das Bussystem des STM32F334R8 aufgebaut und warum gibt es verschiedene Busse (AHB, APB1, APB2)?",
+      "options": [
+        "Eine Multi-AHB Bus-Matrix verbindet CPU (I-/D-/System-Bus), DMA, Flash, SRAM und schnelle Peripherie (AHB) sowie über Brücken die langsameren APB1/APB2-Busse – spart Strom, Kosten und erlaubt parallele Zugriffe (z. B. CPU + DMA).",
+        "Alle Komponenten hängen an einem einzigen langsamen Von-Neumann-Bus, um Chipfläche zu sparen.",
+        "APB1 ist ausschließlich für den Flash-Speicher zuständig, während AHB nur für die RTC genutzt wird.",
+        "Verschiedene Busse sind nur nötig, weil jeder Bus eine andere Versorgungsspannung (3,3 V vs. 5 V) führt."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Multi-AHB Bus Matrix nutzt Harvard-Busse und trennt schnelle Peripherie (AHB: GPIO, ADC, DMA) von langsamerer Peripherie (APB1/APB2: UART, I2C, SPI, Timer). Das spart Energie und ermöglicht parallele Transfers ohne gegenseitiges Blockieren."
+    },
+    {
+      "id": "mc_stm_003",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Wie lautet die korrekte Zuordnung der vier Elemente im STM32F334 Clock Tree (links oben, links unten, nach Multiplexer `SW`, nach `HCLK`)?",
+      "options": [
+        "Oben links (vor `/2` & `SW`): **HSI** | Unten links (an `OSC_IN`/`OSC_OUT`): **HSE** | Nach `SW` (vor `HCLK`): **AHB Prescaler** | Nach `HCLK` (vor `PCLK1`): **APB1 Prescaler**",
+        "Oben links: **LSI** | Unten links: **LSE** | Nach `SW`: **APB2 Prescaler** | Nach `HCLK`: **PLL**",
+        "Oben links: **HSE** | Unten links: **HSI** | Nach `SW`: **APB1 Prescaler** | Nach `HCLK`: **AHB Prescaler**",
+        "Oben links: **PLL** | Unten links: **HSI** | Nach `SW`: **SysTick** | Nach `HCLK`: **RTC Prescaler**"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Im STM32F334 Clock Tree sitzt der interne 8-MHz-RC-Oszillator (HSI) oben links, der externe Quarz (HSE) an `OSC_IN`/`OSC_OUT` unten links. Nach dem Systemtakt-Multiplexer `SW` (`SYSCLK`) folgt zuerst der AHB Prescaler (`HCLK`) und danach der APB1 Prescaler (`PCLK1`).",
+      "important": true
+    },
+    {
+      "id": "mc_stm_004",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "multiple",
+      "question": "Welche Aussagen zu den 4 primären Taktquellen (HSI, HSE, LSI, LSE) und zur PLL des STM32F334R8 treffen zu?",
+      "options": [
+        "HSI (8 MHz interner RC) startet schnell und ist günstig, aber ungenauer als HSE (4–32 MHz externer Quarz).",
+        "LSI (~40 kHz intern) und LSE (32,768 kHz externer Quarz) dienen stromsparend für RTC und Watchdog.",
+        "Die PLL vervielfacht die Eingangsfrequenz (Hauptparameter: Clock Source und Multiplication Factor) und MUSS vor dem Aktivieren konfiguriert werden.",
+        "Es kann immer nur genau eine Taktquelle im gesamten STM32 gleichzeitig eingeschaltet sein."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Jede Taktquelle im STM32 lässt sich unabhängig ein- oder ausschalten! Die PLL muss vor dem Aktivieren konfiguriert werden (Eingangsquelle + Multiplikationsfaktor) und erzeugt bis zu 72 MHz Systemtakt."
+    },
+    {
+      "id": "mc_stm_005",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "multiple",
+      "question": "Welche Aussagen zum RCC (Reset and Clock Control) und zu Resets beim STM32 sind richtig?",
+      "options": [
+        "Vor der Konfiguration eines GPIO-Ports oder Timers muss immer zuerst dessen Bus-Takt im RCC aktiviert werden (z. B. `RCC_AHBPeriphClockCmd`, `RCC_APB1PeriphClockCmd` für TIM2).",
+        "Wenn die RCC abgeschaltet wird, werden automatisch alle angeschlossenen Peripherieeinheiten abgeschaltet.",
+        "Ein System Reset wird durch Low-Pegel an NRST, Software-Reset oder Independent Watchdog (IWDG) ausgelöst; die Reset-Quelle steht im Register `RCC_CSR`.",
+        "Ein Power Reset setzt ausnahmslos alle Register inklusive der kompletten RTC-Domäne zurück."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Falle bei Option 4: Ein Power Reset (und System Reset) setzt alle Register AUSSER der RTC-/Backup-Domäne zurück! TIM2 hängt am APB1-Bus, weshalb `RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE)` verwendet wird."
+    },
+    {
+      "id": "mc_stm_006",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Welche Aussage über die Register der RTC (Real-Time Clock) beim STM32 trifft NICHT zu?",
+      "options": [
+        "Bei einem System Reset (z. B. über den Reset-Button) werden die RTC-Register auf ihre Default-Werte zurückgesetzt.",
+        "Die RTC-Taktwahl erfolgt über das Backup Domain Control Register (`RCC_BDCR`); ein RTC-Reset kann per Software über das `BDRST`-Bit ausgelöst werden.",
+        "Die RTC Backup-Register sind standardmäßig schreibgeschützt und müssen vor dem Beschreiben über PWR/Backup-Access entsperrt werden.",
+        "Die RTC läuft im Stop- und Standby-Modus weiter und kann den Mikrocontroller per Alarm oder Wake-up-Timer aufwecken – vorausgesetzt sie wird von LSI oder LSE (nicht HSE!) getaktet."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die RTC liegt in der Backup-Domäne (`VBAT`) und übersteht sowohl System- als auch Power-Resets! Merke außerdem: Mit HSE als RTC-Takt kann sie den STM32 NICHT aus Stop/Standby aufwecken, da HSE in diesen Modi abgeschaltet ist."
+    },
+    {
+      "id": "mc_stm_007",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Was sind die drei Hauptaufgaben der Power Control Unit (PWR) beim STM32?",
+      "options": [
+        "1) Spannungsüberwachung (POR/PDR/PVD), 2) Verwaltung der Spannungsdomänen (`VDD`/`VCORE`, `VDDA`, `VBAT`), 3) Steuerung der Low-Power-Modi (Sleep, Stop, Standby).",
+        "1) Erzeugung von PWM-Signalen, 2) Adressübersetzung (Paging), 3) Verwaltung der Interrupt-Vektortabelle.",
+        "1) Taktvervielfachung (PLL), 2) UART-Baudratenerzeugung, 3) Analog-Digital-Wandlung.",
+        "Die PWR steuert ausschließlich die Ausgangsgeschwindigkeit (Slew Rate) der GPIO-Pins."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die PWR überwacht die Versorgungsspannung (Power-On-Reset POR, Power-Down-Reset PDR, Programmable Voltage Detector PVD), verwaltet die Spannungsdomänen und schaltet zwischen Run, Sleep, Stop und Standby.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_008",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Wie unterscheiden sich die drei Low-Power-Modi des STM32F334R8 (Sleep, Stop, Standby)?",
+      "options": [
+        "Sleep: nur CPU-Takt aus, Peripherie läuft (schnellstes Aufwachen) | Stop: alle schnellen Takte aus, SRAM/Register bleiben erhalten (Wake-up via EXTI/RTC) | Standby: tiefster Verbrauch, Kern-Regler aus, SRAM/Register verloren (Aufwachen = Reset).",
+        "Sleep: SRAM verloren | Stop: nur CPU aus, UART sendet weiter | Standby: schnellstes Aufwachen ohne Datenverlust.",
+        "Stop verbraucht weniger Strom als Standby, da im Stop-Modus die Backup-Domäne abgeschaltet wird.",
+        "In allen drei Modi laufen HSI, HSE und alle Timer unverändert weiter."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Niedrigster Stromverbrauch: **Standby Mode** (~1 µA, SRAM weg, Neustart wie Reset). Wenn SRAM erhalten bleiben soll: **Stop Mode**. Wenn eine Peripherie wie USART beim Senden (statt Busy-Waiting) weiterlaufen muss: **Sleep Mode**!"
+    },
+    {
+      "id": "mc_stm_009",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Welche Faktoren beeinflussen den Stromverbrauch des STM32 im Run-Modus, und welcher Low-Power-Modus eignet sich als Ersatz für Busy-Waiting beim Senden über USART (`while(TXE != SET)`)?",
+      "options": [
+        "Einflussfaktoren: aktive Peripherien, Taktfrequenz und Temperatur. Geeigneter Modus für USART-Sendepausen: **Sleep Mode**.",
+        "Einflussfaktoren: nur die Flash-Größe und der Compiler. Geeigneter Modus: **Standby Mode**.",
+        "Einflussfaktoren: aktive Peripherien, Taktfrequenz und Temperatur. Geeigneter Modus: **Stop Mode**.",
+        "Im Run-Modus ist der Stromverbrauch immer konstant, unabhängig von Takt und Peripherie."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Im Run-Mode bestimmen aktive Peripherien (Clock Gating!), Taktfrequenz und Temperatur den Stromverbrauch. Beim USART-Senden muss der Peripherietakt weiterlaufen → nur der **Sleep Mode** hält die USART aktiv und weckt die CPU per TXE-Interrupt."
+    },
+    {
+      "id": "mc_stm_010",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Wie ergibt sich die Speicheradresse eines Konfigurationsregisters beim STM32?",
+      "options": [
+        "Boundary-Adresse (Basisadresse der Peripherie) + Offset-Adresse des Registers (OHNE Reset-Value!).",
+        "Boundary-Adresse + Offset-Adresse + Reset-Value.",
+        "Reset-Value + AHB-Prescaler-Wert.",
+        "Startadresse des SRAM minus Registerbreite."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "E-Klausur-Korrektur: Der Reset-Value ist der gespeicherte Anfangsinhalt des Registers nach einem Reset, NICHT Teil seiner Speicheradresse! Adresse = Base/Boundary-Adresse + Offset."
+    },
+    {
+      "id": "mc_stm_011",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "Welche vier Betriebsmodi besitzt ein GPIO-Pin beim STM32F334R8 (eingestellt über `GPIOx_MODER`)?",
+      "options": [
+        "Input Mode (`IN`), General Purpose Output Mode (`OUT`), Alternate Function Mode (`AF`) und Analog Mode (`AN`).",
+        "Push-Pull, Open-Drain, Floating und Pull-Up.",
+        "Master, Slave, Full-Duplex und Half-Duplex.",
+        "Sleep, Stop, Standby und Run."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die 4 Modi im `MODER` sind Input, General Purpose Output, Alternate Function (z. B. UART/SPI/Timer) und Analog (für ADC/DAC und zum Stromsparen an ungenutzten Pins). Push-Pull/Open-Drain (`OTYPER`), Pull-Up/Down (`PUPDR`) und Speed (`OSPEEDR`) sind zusätzliche Konfigurationsparameter.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_012",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "Was ist der Unterschied zwischen Push-Pull und Open-Drain (`GPIOx_OTYPER`), und welche Schnittstelle verlangt zwingend Open-Drain?",
+      "options": [
+        "Push-Pull treibt aktiv High und Low (PMOS + NMOS); Open-Drain zieht nur aktiv auf Low (NMOS) und ist für High hochohmig (Pull-Up nötig). **I2C** verlangt Open-Drain (verhindert Kurzschlüsse, ermöglicht Wired-AND / Clock-Stretching).",
+        "Open-Drain treibt aktiv High und Low; Push-Pull braucht immer externe Pull-Up-Widerstände. **SPI** verlangt zwingend Open-Drain.",
+        "Push-Pull funktioniert nur im Analog-Modus; Open-Drain wird ausschließlich für den ADC verwendet.",
+        "Beide verhalten sich elektrisch identisch, unterscheiden sich aber in der maximalen Taktfrequenz."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Beim Open-Drain-Ausgang zieht nur ein NMOS-Transistor nach GND; High wird über einen Pull-Up-Widerstand erreicht. Bei I2C hängen mehrere Teilnehmer an SDA/SCL – Push-Pull würde Kurzschlüsse verursachen!"
+    },
+    {
+      "id": "mc_stm_013",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "multiple",
+      "question": "Welche Aussagen zum Verhalten von GPIO-Registern (`IDR`, `ODR`, `PUPDR`, `MODER`, `AFRL`/`AFRH`) im STM32 sind korrekt?",
+      "options": [
+        "Sowohl im Input- als auch im Output-Modus ist der Schmitt-Trigger aktiv und der Pegel am I/O-Pin wird jeden AHB-Taktzyklus in das `IDR` eingelesen.",
+        "Ein Lesezugriff auf das `ODR` (Output Data Register) liefert den zuletzt per Software geschriebenen Wert; `ODR` ist les- und schreibbar.",
+        "Über `PUPDR` kann ein Pull-Up oder Pull-Down immer aktiviert werden – egal ob der Pin als Input, Output oder Alternate Function konfiguriert ist.",
+        "Ein einzelner GPIO-Pin kann gleichzeitig mehreren verschiedenen Alternate Functions (Peripherien) zugeordnet werden."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Option 4 ist falsch: Ein Pin kann zu einem Zeitpunkt immer nur genau EINER Alternate Function zugeordnet sein! Zum Aktivieren einer Alternate Function müssen sowohl `GPIOx_MODER` als auch `GPIOx_AFRL`/`GPIOx_AFRH` konfiguriert werden."
+    },
+    {
+      "id": "mc_stm_014",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "multiple",
+      "question": "Welche Aussagen zum Bit Set/Reset Register (`GPIOx_BSRR`) des STM32 treffen zu?",
+      "options": [
+        "`GPIOx_BSRR` ist write-only und modifiziert atomar das Output Data Register (`GPIOx_ODR`).",
+        "Werden Set- und Reset-Bit für denselben Pin gleichzeitig auf `'1'` gesetzt, hat **Set** die höhere Priorität.",
+        "Das Schreiben einer `'0'` in ein Bit von `GPIOx_BSRR` hat **keinen Effekt** auf das zugehörige Bit in `GPIOx_ODR`.",
+        "Ein Lesezugriff auf `GPIOx_BSRR` liefert den aktuellen Spannungspegel am Pin."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Laut STM32 Reference Manual: `BSRR` ist write-only (Lesen liefert immer 0), ändert `ODR` atomar (unterbrechungsfrei), Schreiben von `'0'` bewirkt nichts, und bei gleichzeitigem Set + Reset gewinnt **Set**!"
+    },
+    {
+      "id": "mc_stm_015",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "Was bewirkt im STM32-Code (1) das Setzen von `.Alternate = LL_GPIO_AF_7;` wenn gleichzeitig `.Mode = LL_GPIO_MODE_OUTPUT;` gesetzt ist, und (2) der Befehl `GPIO_ResetBits(GPIOA, GPIO_Pin_30);`?",
+      "options": [
+        "(1) `.Alternate` bewirkt **nichts** (da der Pin im Output- und nicht im AF-Modus ist); (2) erzeugt eine **Error-Meldung**, da Port A nur 16 Pins (`Pin_0` bis `Pin_15`) besitzt.",
+        "(1) Schaltet den Pin automatisch in den AF-Modus; (2) setzt Pin 14 auf Port B zurück.",
+        "(1) Zerstört den Ausgangstreiber; (2) wird stillschweigend ignoriert.",
+        "(1) Aktiviert den Analog-Modus; (2) setzt alle Pins von Port A gleichzeitig auf 0."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Klassische E-Klausur-Fragen! Im Output-Mode wird der Alternate-Function-Multiplexer ignoriert. Und jeder STM32-GPIO-Port hat exakt 16 Pins (`GPIO_Pin_0` bis `GPIO_Pin_15`), sodass `GPIO_Pin_30` oder `GPIO_Pin_31` einen Fehler wirft."
+    },
+    {
+      "id": "mc_stm_016",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "In welchem Modus muss ein GPIO-Pin konfiguriert werden, um ihn als Eingang für den ADC zu verwenden?",
+      "options": [
+        "Analog Mode (`GPIO_Mode_AN` – digitale Ein-/Ausgangstreiber abgeschaltet)",
+        "Input Floating Mode (`GPIO_Mode_IN`)",
+        "Alternate Function Mode (`GPIO_Mode_AF`)",
+        "Open-Drain Output Mode (`GPIO_Mode_OUT`)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Für ADC-Messungen (und zum Minimieren von Querströmen an ungenutzten Pins) muss der Pin im **Analog Mode** sein, damit der digitale Schmitt-Trigger abgetrennt ist."
+    },
+    {
+      "id": "mc_stm_017",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "multiple",
+      "question": "Welche Aussagen zu den Timer-Registern (`CNT`, `PSC`, `ARR`, `CCR`) im STM32 sind korrekt?",
+      "options": [
+        "Die 3 zwingend benötigten Basis-Register eines Timers sind `TIMx_CNT` (Zählerstand), `TIMx_PSC` (Prescaler) und `TIMx_ARR` (Auto-Reload-Obergrenze); `TIMx_AFRL` gehört NICHT zum Timer.",
+        "Der 16-Bit-Prescaler (`TIMx_PSC`) teilt den Takt durch `PSC + 1` (Teilerfaktor $1\\dots 65536$) und kann on-the-fly geändert werden.",
+        "Im Up-Counting-Mode wird ein Overflow-Event ausgelöst; im Down-Counting-Mode bestimmt `TIMx_ARR` den Startwert bis zum Underflow-Event.",
+        "`TIM_Init_Struct.Prescaler = 7999;` dividiert die Taktfrequenz exakt durch 7999."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Falle bei Option 4: Der Teiler ist IMMER `Prescaler + 1`! Bei `PSC = 7999` wird der Takt also durch $7999 + 1 = 8000$ geteilt. Die Periodendauer berechnet sich als $T = \\frac{(PSC + 1)\\cdot(ARR + 1)}{f_{\\text{CLK}}}$.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_018",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "Wie erzeugt ein STM32-Timer ein PWM-Signal direkt am Pin ohne CPU-Belastung, und welche Aussage dazu ist korrekt?",
+      "options": [
+        "Über die **Output-Compare-Einheit** (Pin im Alternate-Function-Modus): `CNT` zählt bis `ARR`, beim Überschreiten von `CCR` wird der Pin hardwareseitig umgeschaltet – es ist KEIN Interrupt nötig!",
+        "Über die **Input-Capture-Einheit** in Kombination mit einem verpflichtenden Update-Interrupt.",
+        "Nur per Software-Toggling in einer Endlosschleife im Hauptprogramm.",
+        "Über `GPIOx_BSRR`, gesteuert durch den Watchdog-Timer."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "PWM läuft rein in Hardware über **Output Compare** (`ARR` = Periode, `CCR` = Duty Cycle, Pin = Alternate Function). Vorteil gegenüber Timer-Interrupt-PWM: null CPU-Last, viel höhere Frequenzen und absolut jitterfrei!"
+    },
+    {
+      "id": "mc_stm_019",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "[Rechenaufgabe E-Klausur 2024] Gegeben: `SYSCLK = 8 MHz`, `AHB Prescaler = 2`, `APB1 Prescaler = 1`. Welches Wertepaar `(PSC, ARR)` erzeugt bei `TIM3` exakt 4000 ms (4 s) zwischen zwei Update-Events?",
+      "options": [
+        "`PSC = 3999` und `ARR = 3999`",
+        "`PSC = 4000` und `ARR = 4000`",
+        "`PSC = 1999` und `ARR = 1999`",
+        "`PSC = 7999` und `ARR = 3999`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rechenweg: $f_{\\text{TIM3}} = 8\\,\\text{MHz} / 2 / 1 = 4\\,\\text{MHz} = 4\\,000\\,000\\,\\text{Hz}$. Benötigte Ticks für $4\\,\\text{s}$: $(PSC+1)(ARR+1) = 4\\,000\\,000 \\cdot 4 = 16\\,000\\,000$. Mit $PSC = 3999$ und $ARR = 3999$ gilt $4000 \\cdot 4000 = 16\\,000\\,000$."
+    },
+    {
+      "id": "mc_stm_020",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "[Rechenaufgabe E-Klausur 2021/2024] Gegeben: `SYSCLK = 8 MHz`, `AHB Prescaler = 2`, `APB1 Prescaler = 1`, `TIM3 Prescaler = 1999`. Gesucht sind `ARR` und `CCR` für eine PWM mit 2000 ms Periode und 50 % Duty-Cycle.",
+      "options": [
+        "`ARR = 3999` und `CCR = 2000` (bzw. 1999)",
+        "`ARR = 1999` und `CCR = 1000`",
+        "`ARR = 3999` und `CCR = 1000`",
+        "`ARR = 7999` und `CCR = 4000`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rechenweg: $f_{\\text{TIM3}} = 8\\,\\text{MHz}/2/1 = 4\\,\\text{MHz}$. Zählertakt $= 4\\,000\\,000 / (1999+1) = 2000\\,\\text{Hz}$ ($0{,}5\\,\\text{ms}$/Tick). Für $2000\\,\\text{ms}$ braucht man $4000$ Ticks $\\Rightarrow ARR = 4000 - 1 = 3999$. Für 50 % Duty-Cycle: $CCR = 2000$ Ticks (im PWM Mode 1 High für $CNT < CCR$)."
+    },
+    {
+      "id": "mc_stm_021",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "[Rechenaufgabe E-Klausur 2021] Gegeben: `SYSCLK = 16 MHz`, `AHB = 4`, `APB1 = 1`, `TIM3 Prescaler = 3999`. Welche Werte für `ARR` und `CCR` ergeben eine PWM mit 4000 ms Periode und 25 % Duty-Cycle?",
+      "options": [
+        "`ARR = 3999` und `CCR = 1000` (bzw. 999)",
+        "`ARR = 13999` und `CCR = 3500`",
+        "`ARR = 1999` und `CCR = 500`",
+        "`ARR = 3999` und `CCR = 2000`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rechenweg: $f_{\\text{TIM3}} = 16\\,\\text{MHz}/4/1 = 4\\,\\text{MHz}$. Zählertakt $= 4\\,000\\,000 / 4000 = 1000\\,\\text{Hz}$ ($1\\,\\text{ms}$/Tick). Für $4000\\,\\text{ms}$: $ARR = 3999$. Für 25 % Duty-Cycle: $25\\% \\cdot 4000 = 1000$ Ticks $\\Rightarrow CCR = 1000$. (Für 2000 ms wären es `ARR = 1999`, `CCR = 500`.)"
+    },
+    {
+      "id": "mc_stm_022",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "[Rechenaufgabe E-Klausur 2021] Gegeben: `SYSCLK = 8 MHz`, `AHB Prescaler = 4`, `APB1 Prescaler = 1`. Welches Wertepaar `(PSC, ARR)` liefert exakt 2000 ms zwischen zwei Update-Interrupts von `TIM3`?",
+      "options": [
+        "`PSC = 1999` und `ARR = 1999`",
+        "`PSC = 9999` und `ARR = 2499`",
+        "`PSC = 3999` und `ARR = 1999`",
+        "`PSC = 1999` und `ARR = 999`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rechenweg: $f_{\\text{TIM3}} = 8\\,\\text{MHz}/4/1 = 2\\,\\text{MHz}$. Für $2\\,\\text{s}$: $(PSC+1)(ARR+1) = 2\\,000\\,000 \\cdot 2 = 4\\,000\\,000 = 2000 \\cdot 2000 \\Rightarrow PSC = 1999,\\; ARR = 1999$."
+    },
+    {
+      "id": "mc_stm_023",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Wofür stehen das 'N' und das 'V' im Namen NVIC (Nested Vectored Interrupt Controller) beim STM32F334R8?",
+      "options": [
+        "**Nested**: Ein Interrupt mit höherer Gruppenpriorität kann eine laufende ISR unterbrechen (Preemption/Nesting). **Vectored**: Jeder Quelle ist eine feste Adresse in der Vektortabelle zugeordnet (kein Software-Polling der Quelle nötig).",
+        "**Nested**: Interrupts dürfen sich niemals unterbrechen. **Vectored**: Interrupts können nur Vektor-Register der FPU sichern.",
+        "**Non-blocking**: Interrupts verzögern die CPU nicht. **Virtual**: Alle Adressen werden über die MMU übersetzt.",
+        "**Normal** und **Variable** – beschreibt die einstellbare Taktfrequenz des NVIC."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Nested = verschachtelbare Interrupts nach Gruppenpriorität (Preemption). Vectored = Hardware springt über die Interrupt-Vektortabelle direkt zur passenden ISR-Startadresse. Zudem verwaltet der NVIC alle Interrupts INKLUSIVE Core Exceptions."
+    },
+    {
+      "id": "mc_stm_024",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Wie kommt der ARM Cortex-M4 auf exakt 12 Taktzyklen Interrupt-Response-Zeit, und welche Rolle spielt die Harvard-Architektur dabei?",
+      "options": [
+        "Dank getrennter Busse (Harvard-Architektur) laufen das Sichern von 8 Registern auf den Stack (Stacking über den D-Bus) und das Laden von ISR-Vektor sowie ersten ISR-Befehlen (Vector-/Instruction-Fetch über den I-Bus) **parallel** ab.",
+        "Die Harvard-Architektur überspringt das Sichern der CPU-Register komplett und springt direkt in die ISR.",
+        "Durch einen gemeinsamen Von-Neumann-Bus werden alle 12 Register seriell in einem einzigen Takt gesichert.",
+        "Die 12 Taktzyklen entstehen ausschließlich durch das Löschen des Pending-Bits per Software."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Während über den D-Bus 8 Register (`R0–R3, R12, LR, PC, xPSR`) auf den Stack gesichert werden, holt der I-Bus parallel die ISR-Adresse aus der Vektortabelle und die ersten Befehle. Im 13. Takt (nach 12 Zyklen Latenz) startet der erste ISR-Befehl.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_025",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Während `ISR A` läuft, trifft `Interrupt B` mit **gleicher Gruppenpriorität**, aber höherer Subpriorität ein. Was passiert genau?",
+      "options": [
+        "Es erfolgt KEINE Unterbrechung (kein Nesting): `ISR A` läuft vollständig zu Ende, `Interrupt B` bleibt 'Pending', und danach wechselt die CPU per **Tail-Chaining** (6 Takte statt 24) direkt zu `ISR B`.",
+        "`ISR A` wird sofort unterbrochen, da `B` eine höhere Subpriorität besitzt.",
+        "`Interrupt B` wird dauerhaft verworfen, weil bereits eine ISR läuft.",
+        "Nach `ISR A` erfolgt erst vollständiges Unstacking (12 Takte) in `main()` und danach erneutes Stacking (12 Takte) für `ISR B`."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Subpriorität entscheidet NUR bei gleichzeitig anstehenden (pending) Interrupts gleicher Gruppenpriorität – sie löst NIEMALS eine Unterbrechung (Preemption) aus! Nach `ISR A` spart Tail-Chaining 18 Takte (6 statt 12+12=24 Takte).",
+      "important": true
+    },
+    {
+      "id": "mc_stm_026",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Was versteht man beim ARM Cortex-M4 unter **Late Arrival** und **Preemption**?",
+      "options": [
+        "**Preemption**: Ein Interrupt mit höherer Gruppenpriorität unterbricht eine laufende ISR. **Late Arrival**: Trifft ein höherpriorer Interrupt B ein, während gerade erst das Stacking für Interrupt A läuft, übernimmt B das laufende Stacking direkt und führt sofort ISR B aus.",
+        "**Late Arrival** bedeutet, dass ein Interrupt wegen zu geringer Priorität verworfen wird.",
+        "**Preemption** spart 18 Takte zwischen zwei aufeinanderfolgenden ISRs gleicher Priorität.",
+        "Beide Begriffe beschreiben Fehlerzustände bei fehlendem Pending-Bit-Reset."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Late Arrival minimiert die Latenz hochpriorer Interrupts: Das bereits gestartete Stacking wird wiederverwendet und einfach der Vektor des höherprioren Interrupts B geladen. (Preemption = Unterbrechung einer laufenden ISR durch höhere Gruppenpriorität.)"
+    },
+    {
+      "id": "mc_stm_027",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Der STM32F334R8 besitzt 4 Prioritätsbits. Was bewirkt `NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);`, und welcher Zahlenwert steht für die höchste Priorität?",
+      "options": [
+        "Teilt die 4 Bits in exakt 2 Bit Gruppenpriorität und 2 Bit Subpriorität auf; der kleinste Zahlenwert **`0`** entspricht der **höchsten** Priorität.",
+        "Teilt die 4 Bits in 1 Bit Gruppe und 3 Bit Subgruppe auf; der größte Zahlenwert (`15`) entspricht der höchsten Priorität.",
+        "Deaktiviert alle Interrupts mit Prioritätsgruppe 2.",
+        "Setzt alle 4 Bits ausschließlich für Subprioritäten ohne Gruppenpriorität."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Beim Cortex-M bedeutet ein niedrigerer Zahlenwert immer höhere Priorität (`0` = am höchsten). Mit 4 Bit sind auch Konfigurationen mit 4 Bit Gruppe / 0 Bit Subgruppe möglich (alle Interrupts nur nach Hauptgruppe unterschieden)."
+    },
+    {
+      "id": "mc_stm_028",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Aufgabe Interrupt-Prioritäten: `TIMER2` soll immer alles unterbrechen dürfen; `USART1` soll bei gleichzeitigem Auftreten vor `USART2` laufen, darf `USART2` aber NICHT unterbrechen. Wie müssen die Prioritäten vergeben werden?",
+      "options": [
+        "`TIMER2`: Gruppe 0, Sub 0 | `USART1`: Gruppe 1, Sub 0 | `USART2`: Gruppe 1, Sub 1",
+        "`TIMER2`: Gruppe 3, Sub 3 | `USART1`: Gruppe 1, Sub 1 | `USART2`: Gruppe 1, Sub 0",
+        "`TIMER2`: Gruppe 0, Sub 0 | `USART1`: Gruppe 1, Sub 0 | `USART2`: Gruppe 2, Sub 0",
+        "`TIMER2`: Gruppe 1, Sub 0 | `USART1`: Gruppe 1, Sub 1 | `USART2`: Gruppe 1, Sub 2"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kleinerer Wert = höhere Priorität! `TIMER2` bekommt die kleinste Gruppennummer (0 → unterbricht alle). `USART1` und `USART2` teilen sich Gruppe 1 (kein gegenseitiges Unterbrechen!), und `USART1` bekommt die kleinere Subpriorität (0 < 1)."
+    },
+    {
+      "id": "mc_stm_029",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "multiple",
+      "question": "Welche Aussagen zur Interrupt-Konfiguration und zu Fehlern in Interrupt-Handlern (ISRs) beim STM32 sind korrekt?",
+      "options": [
+        "Ein Interrupt muss sowohl in der Peripherie-Einheit ALS AUCH im NVIC (inkl. `NVIC_Init(...)`) freigegeben werden.",
+        "Stimmt der Funktionsname der ISR nicht exakt mit dem Library-Namen überein, wirft der Compiler KEINEN Error – stattdessen wird der Default-Handler aufgerufen.",
+        "Wird das Pending-Bit in der ISR nicht zurückgesetzt, ruft sich die ISR in einer Endlosschleife ständig erneut auf (nur durch noch höhere Prioritäten unterbrechbar).",
+        "Wenn mehrere Quellen sich einen Interrupt-Channel teilen (z. B. EXTI5–9), muss die ISR zuerst über die Pending-Flags prüfen, welche Quelle ausgelöst hat."
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Alle vier Aussagen sind klassische STM32-Prüfungspunkte! Merke besonders: Falscher ISR-Name = kein Compile-Error (nur Default-Handler); vergessenes Pending-Bit-Löschen = ISR-Endlosschleife."
+    },
+    {
+      "id": "mc_stm_030",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Welche Peripherien müssen (neben der RCC) konfiguriert werden, damit eine Flanke an einem GPIO-Pin eine ISR auslöst, und wofür genau dient `SYSCFG`?",
+      "options": [
+        "**GPIO** (als `GPIO_IN`), **SYSCFG** (stellt die Multiplexer ein, die die GPIO-Ports A/B/C/... auf die EXTI-Lines abbilden), **EXTI** (Flanken & Maske) und **NVIC**.",
+        "Nur **GPIO** und **NVIC** – `SYSCFG` wird nur für die PLL benötigt.",
+        "**GPIO**, **TIM2**, **USART** und **NVIC**.",
+        "**EXTI** und **ADC** – der GPIO-Pin muss dazu im Analog-Modus sein."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Kette für externe Pin-Interrupts: `GPIO (Input) → SYSCFG (Port-Multiplexer) → EXTI (Flankenerkennung & Freigabe) → NVIC (Priorität & Freigabe)`. Interne EXTI-Lines (z. B. PVD, RTC-Alarm – NICHT interne GPIOs!) nutzen die steigende Flanke (Rising Edge).",
+      "important": true
+    },
+    {
+      "id": "mc_stm_031",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Was macht der EXTI (Extended Interrupts and Events Controller) und was sind zwei typische Anwendungen (inkl. Tauchdauer-Messung)?",
+      "options": [
+        "Überwacht externe GPIO-Pins und interne Ereignisse auf Flanken und erzeugt Interrupts oder Events. Anwendungen: (1) Taster-ISR ohne Polling / Tauchdauer messen (EXTI auf beide Flanken: steigend startet Timer, fallend stoppt & liest `CNT`), (2) Wake-up aus Stop-Mode.",
+        "Er übersetzt virtuelle Adressen in physische Adressen für den DMA-Controller.",
+        "Er erzeugt die Baudrate für asynchrone UART-Übertragungen.",
+        "Er schaltet ausschließlich den Watchdog-Timer ab."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der EXTI verarbeitet asynchrone externe und interne Events/Interrupts. Beim Tauchsensor-Beispiel (Klausur 2022) triggert EXTI auf beide Flanken: Steigende Flanke setzt `CNT = 0` und startet den Timer, fallende Flanke stoppt ihn und liest die Dauer aus.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_032",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "multiple",
+      "question": "Welche Aussagen zum Aufbau und zu den Konfigurationsmöglichkeiten eines asynchronen UART/USART-Frames beim STM32 sind richtig?",
+      "options": [
+        "Frame-Reihenfolge: Idle (High) → Startbit (Low) → Datenbits (7, 8 oder 9 Bit, LSB zuerst) → optional Paritätsbit (VOR dem Stoppbit!) → Stoppbit(s) (0,5 / 1 / 1,5 / 2 Bit High).",
+        "USART unterstützt sowohl Full-Duplex als auch Half-Duplex (TX und RX intern verbunden), und die Baudrate wird über `USARTx_BRR` (`USARTDIV`) eingestellt.",
+        "Die Startbit-Erkennung erfolgt über eine fallende Flanke an RX plus Mehrfach-Abtastung (Oversampling) mit Mindestanzahl erkannter LOW-Zustände.",
+        "Das Paritätsbit wird immer NACH dem Stoppbit übertragen und die Datenwortlänge ist fest auf 8 Bit beschränkt."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Wichtige Details: Parität liegt immer VOR dem Stoppbit; Datenlänge ist konfigurierbar (7, 8 oder 9 Bit); Stoppbits können 0,5, 1, 1,5 oder 2 Bit sein. Wird kein Stoppbit erkannt → Framing Error! Bei Paritätsfehler + `PEIE` in `USARTx_CR1` → Interrupt.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_033",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "Wie lange dauert die asynchrone UART-Übertragung eines Zeichens bei 8 Datenbits, keinem Paritätsbit, 1 Stoppbit und einer Baudrate von 1000 Baud?",
+      "options": [
+        "10 ms",
+        "8 ms",
+        "9 ms",
+        "1 ms"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein vollständiger Frame besteht aus $1\\text{ Startbit} + 8\\text{ Datenbits} + 1\\text{ Stoppbit} = 10\\text{ Bit}$. Bei $1000\\,\\text{Bit/s}$ dauert jedes Bit $1\\,\\text{ms}$, also insgesamt $10 \\cdot 1\\,\\text{ms} = 10\\,\\text{ms}$."
+    },
+    {
+      "id": "mc_stm_034",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "[E-Klausur 2024 Baudraten-Fehler] Ein UART-Sender sendet mit 5.000 Baud das 8-Bit-Wort `10000110` (links nach rechts, kein Parity, 1 Stoppbit). Der Empfänger ist auf 10.000 Baud (doppelt so schnell!) eingestellt. Was passiert?",
+      "options": [
+        "Es wird das Datenwort `'01100000'` empfangen, aber wegen fehlendem Stoppbit (es wird `'0'` statt `'1'` abgetastet) als **Framing Error** markiert.",
+        "Es wird `'10000110'` fehlerfrei empfangen, da Oversampling die doppelte Baudrate ausgleicht.",
+        "Es wird gar kein Startbit erkannt und daher nichts empfangen.",
+        "Es wird `'01100001'` als scheinbar gültig empfangen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der doppelt so schnelle Empfänger tastet jedes gesendete Bit 2x ab: Start `0` → Start `0` + D0=`0`; `1` → `11`; `0` → `00`; `0` → `00`; `0` → D7=`0` + Stoppbit=`0`! Da das Stoppbit `0` statt `1` ist, entsteht ein **Framing Error**. (Bei `10011010` war das 5. gesendete Bit eine `1` → Stoppbit `1` → `'01100001'` scheinbar gültig!)"
+    },
+    {
+      "id": "mc_stm_035",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "[E-Klausur 2024/2021] Ein UART-Sender sendet mit 20.000 Baud, der Empfänger erwartet 5.000 Baud (4x langsamer). Was passiert bei (A) `11110000` und bei (B) `11111111`?",
+      "options": [
+        "Bei `11110000` erkennt der Empfänger wegen zu kurzem Startbit (Oversampling misst bereits `'1'`) ein falsches Startbit und empfängt nichts; bei `11111111` wird `'11111111'` scheinbar gültig empfangen (Leitung liegt zu allen späteren Abtastpunkten auf `'1'`).",
+        "In beiden Fällen wird das korrekte Datenwort fehlerfrei empfangen.",
+        "In beiden Fällen wird ein Parity Error ausgelöst.",
+        "Bei `11110000` wird `'11110000'` gültig empfangen, bei `11111111` entsteht ein Framing Error."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Wenn zwei UART-Geräte ungenaue Taktgeber haben, hilft der Wechsel auf **synchrone USART-Übertragung** über eine gemeinsame Taktleitung (`SCLK` – dabei gibt es kein Taktsignal während Start- und Stoppbit!)."
+    },
+    {
+      "id": "mc_stm_036",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "multiple",
+      "question": "Welche Aussagen zu den USART-Registern (`TDR`, `RDR`), Flags (`TXE`, `RXNE`) und dem Blockschaltbild eines UART treffen zu?",
+      "options": [
+        "Zu sendende Daten schreibt die Software ins `TDR` (Transmit Data Register), erst wenn das `TXE`-Flag gesetzt ist (sonst Datenverlust).",
+        "Das `RXNE`-Flag (Receive Data Register Not Empty) wird automatisch durch einen Lesezugriff auf das `RDR` zurückgesetzt.",
+        "Wesentliche Blöcke eines UART: Bus-Interface, Baud Rate Generator, Sendepfad (`TDR` → Transmit Shift Register → `TX`), Empfangspfad (`RX` → Receive Shift Register → `RDR`) sowie Control/Status-Register.",
+        "Busy-Waiting (`while(RXNE != SET){}`) ist energiesparender als Interrupt-gesteuerter Empfang oder DMA."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Busy-Waiting blockiert die CPU zu 100 %, verbraucht viel Energie und birgt Deadlock-Gefahr. Deutlich besser sind Interrupts (`RXNE`/`TXE` + Sleep Mode) oder DMA!",
+      "important": true
+    },
+    {
+      "id": "mc_stm_037",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "Welcher Vergleich zwischen UART, SPI und I2C (Teilnehmer, Leitungen ohne GND, Synchron/Asynchron, typische Geschwindigkeit) ist vollständig korrekt?",
+      "options": [
+        "UART: 2 Teilnehmer, 2 Leitungen (TX/RX), asynchron, langsam | SPI: 1 Master + n Slaves, 4 Leitungen (MOSI/MISO/SCK/CS), synchron, sehr schnell | I2C: Multi-Master + bis 112/1024 Slaves, 2 Leitungen (SDA/SCL + Pull-Up), synchron, mittel.",
+        "UART: Multi-Master, 4 Leitungen, synchron | SPI: 2 Leitungen, asynchron | I2C: 4 Leitungen, schnellste Schnittstelle.",
+        "UART: 2 Leitungen, synchron | SPI: 2 Leitungen, langsam | I2C: 4 Leitungen, Vollduplex ohne Pull-Up-Widerstände.",
+        "Alle drei Schnittstellen sind asynchron und benötigen mindestens 4 Datenleitungen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SPI ist Vollduplex und am schnellsten (10–50+ MHz), braucht aber pro Slave eine eigene CS-Leitung (Hardware-Adressierung) und hat kein Hardware-ACK. I2C braucht immer nur 2 Leitungen (Software-Adressierung 7/10 Bit), ist aber Halbduplex und durch Buskapazität begrenzt.",
+      "important": true
+    },
+    {
+      "id": "mc_stm_038",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "Auf welche zwei Arten kann beim SPI ein Master mit mehreren Slaves verbunden werden?",
+      "options": [
+        "1) Unabhängige/parallele Slaves (gemeinsames MOSI, MISO, SCK + eigene CS-Leitung pro Slave) und 2) Daisy-Chain (Reihenschaltung als großes Schieberegister mit gemeinsamem SCK und gemeinsamem CS: MISO von Slave $i$ an MOSI von Slave $i+1$).",
+        "1) 7-Bit-Adressierung und 10-Bit-Adressierung über SDA.",
+        "1) Push-Pull-Bus und 2) Start-/Stoppbit-Synchronisation.",
+        "SPI erlaubt grundsätzlich nur genau einen einzigen Slave."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Unabhängige Slaves erlauben gezieltes Ansprechen einzelner Slaves per CS (hoher Pinbedarf). Daisy-Chain spart CS-Pins, schiebt aber Daten seriell durch alle Slaves hindurch."
+    },
+    {
+      "id": "mc_stm_039",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "multiple",
+      "question": "Welche Aussagen zum SAR-ADC (Successive Approximation Register) beim STM32F334R8 sind korrekt?",
+      "options": [
+        "Nach Sample-and-Hold bestimmt das SAR-Register bitweise vom MSB zum LSB per internem DAC und Komparator das Ergebnis ($N$ Schritte für $N$ Bit; nach jedem Schritt liegt bereits ein nutzbares Zwischenergebnis vor).",
+        "Höhere Bit-Auflösung bringt höhere Genauigkeit, verlängert aber die Wandlungszeit und senkt damit die maximale Abtastrate bzw. messbare Signalfrequenz (Nyquist: $f_{\\max} < f_s / 2$).",
+        "Eine Regular-Channel-Sequenz misst mehrere verschiedene ADC-Kanäle automatisch in beliebig einstellbarer Reihenfolge.",
+        "Im Discontinuous Mode startet der ADC nach jedem Wandlungsende automatisch endlos neu, im Continuous Mode misst er nur nach manuellem Trigger."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Genau umgekehrt bei Option 4: **Continuous Mode** wandelt endlos automatisch weiter (z. B. Audio/Motorstrom); **Discontinuous Mode** wandelt pro Trigger nur eine kurze Untergruppe und stoppt dann (z. B. periodische Batteriemessung)."
+    },
+    {
+      "id": "mc_stm_040",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "[Rechenaufgabe SAR-ADC] Ein 5-Bit SAR-ADC hat $U_{\\text{REF}} = 3{,}2\\,\\text{V}$ und misst $U_A = 2{,}05\\,\\text{V}$. Welchen 5-Bit-Bitstream (MSB links) liefert die sukzessive Approximation?",
+      "options": [
+        "`10100` (entspricht $2{,}0\\,\\text{V}$, Quantisierungsfehler $0{,}05\\,\\text{V}$)",
+        "`10101` (entspricht $2{,}1\\,\\text{V}$)",
+        "`01001` (entspricht $0{,}9\\,\\text{V}$)",
+        "`11000` (entspricht $2{,}4\\,\\text{V}$)"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "LSB $= 3{,}2\\,\\text{V} / 2^5 = 0{,}1\\,\\text{V}$. Binäre Suche: Bit 4 ($1{,}6\\,\\text{V}$): $2{,}05 \\ge 1{,}6 \\to 1$; Bit 3 ($+0{,}8 = 2{,}4\\,\\text{V}$): $< 2{,}4 \\to 0$; Bit 2 ($+0{,}4 = 2{,}0\\,\\text{V}$): $\\ge 2{,}0 \\to 1$; Bit 1 ($2{,}2\\,\\text{V}$): $\\to 0$; Bit 0 ($2{,}1\\,\\text{V}$): $\\to 0$. Ergebnis: `10100` (= 20).",
+      "important": true
+    },
+    {
+      "id": "mc_stm_041",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "[E-Klausur SAR-ADC Diagramme] Bei einem 5-Bit SAR-Diagramm gilt in jedem Schritt: Ist $U_{\\text{AD}} > U_H$, wird das Bit auf `0` zurückgesetzt; ist $U_{\\text{AD}} < U_H$, bleibt das Bit `1`. Welcher Bitstream ergibt sich bei der Vergleichsfolge $(>, <, >, >, <)$ bzw. $(>, >, <, <, >)$?",
+      "options": [
+        "`01001` (E-Klausur 2024) bzw. `00110` (E-Klausur 2023)",
+        "`10110` bzw. `11001`",
+        "`10010` bzw. `01100`",
+        "`01101` bzw. `00101`"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Merksatz für SAR-Diagramme: Liegt die Testspannung des internen DACs ($U_{\\text{AD}}$) ÜBER der gehaltenen Messspannung ($U_H$), war die Stufe zu groß → Bit = `0`. Liegt $U_{\\text{AD}}$ UNTER $U_H$, wird das Bit behalten → Bit = `1`.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_001",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Welche vier Hauptbestandteile bilden eine klassische CPU, und worin liegt der Hauptunterschied zwischen Mikroprozessor ($\\mu$P) und Mikrocontroller ($\\mu$C)?",
+      "options": [
+        "4 CPU-Teile: ALU, Steuerwerk (Control Unit), Registerbank, interne Busse. Ein $\\mu$P enthält im Wesentlichen nur die CPU (externer Speicher/Peripherie); ein $\\mu$C integriert CPU, Flash, SRAM und Peripherie auf einem Chip (SoC).",
+        "4 CPU-Teile: Flash, DRAM, UART, SPI. Ein $\\mu$C besitzt keine ALU, sondern nur Timer.",
+        "4 CPU-Teile: ALU, MMU, SSD, GPU. Ein $\\mu$P ist immer langsamer als ein $\\mu$C.",
+        "Es gibt keinen technischen Unterschied zwischen $\\mu$P und $\\mu$C."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CPU = ALU + Control Circuitry + Registerbank + interne Busse. Ein Mikrocontroller ($\\mu$C, z. B. STM32) ist ein Ein-Chip-System für Echtzeit-Steuerung mit niedrigem Stromverbrauch; ein Mikroprozessor ($\\mu$P) ist auf reine Rechenleistung optimiert.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_002",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Warum bietet die Harvard-Architektur in einer 5-stufigen Pipeline (IF–ID–EX–MEM–WB) einen entscheidenden Vorteil gegenüber der Von-Neumann-Architektur?",
+      "options": [
+        "Sie vermeidet den Structural Hazard (Von-Neumann-Flaschenhals), wenn ein Befehl in der MEM-Stufe Daten lädt/speichert und gleichzeitig ein späterer Befehl in der IF-Stufe den nächsten Befehl aus dem Speicher holt.",
+        "Sie benötigt überhaupt keine Pipeline-Register zwischen den Stufen.",
+        "Sie beseitigt alle Data Hazards (RAW) vollständig ohne Forwarding.",
+        "Sie verdoppelt die Bitbreite jedes Registers automatisch von 32 auf 64 Bit."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei Von-Neumann teilen sich Befehle und Daten denselben Speicher/Bus → Structural Hazard zwischen Instruction Fetch (IF) und Memory Access (MEM). Getrennte Busse/Speicher bei Harvard erlauben beide Zugriffe im selben Takt!"
+    },
+    {
+      "id": "mc_arch_003",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "multiple",
+      "question": "Welche drei Arten von Pipeline-Hazards gibt es, und welche Data-Hazard-Typen unterscheidet man?",
+      "options": [
+        "Structural Hazard (Ressourcenkonflikt), Data Hazard (Datenabhängigkeit) und Control Hazard (Verzweigungen/Sprünge).",
+        "Data Hazards: RAW (Read After Write – echte Abhängigkeit, häufigster Fall), WAR (Write After Read) und WAW (Write After Write).",
+        "Softwareseitige Lösung von Data Hazards: NOPs einfügen oder Instruction Scheduling (Umsortieren); hardwareseitig: Forwarding (Bypassing) und Interlocking (Stalls).",
+        "Control Hazards treten nur bei Multiplikationsbefehlen auf, niemals bei bedingten Sprüngen."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Bei Standard-In-Order-Pipelines ist vor allem RAW (Read After Write) relevant (gelöst durch Forwarding oder bei Load-Use durch Stall/Scheduling). WAR und WAW spielen besonders bei Out-of-Order-Pipelines eine Rolle.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_004",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Was bedeuten 'predict taken' und 'predict not taken' bei einer Pipeline, und was soll damit grundsätzlich vermieden werden?",
+      "options": [
+        "Statische Sprungvorhersagen: 'predict taken' lädt direkt ab der Sprungzieladresse weiter, 'predict not taken' lädt sequenziell weiter. Ziel: Vermeidung von Control Hazards (Pipeline-Stalls / Leerzyklen) vor Auswertung der Sprungbedingung.",
+        "Strategien zur Ersetzung von Cache-Zeilen bei einem Cache-Miss.",
+        "Hardware-Mechanismen zur Vermeidung von Structural Hazards zwischen ALU und FPU.",
+        "Verfahren, um bei Interrupts das Sichern der Register zu überspringen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ohne Sprungvorhersage müsste die Pipeline bei jedem bedingten Sprung warten (stallen), bis die Bedingung feststeht. Nur bei einer Fehlvorhersage (Misprediction) ist ein Pipeline-Flush nötig (zweiter häufiger Grund für einen Flush: Interrupt/Exception).",
+      "important": true
+    },
+    {
+      "id": "mc_arch_005",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Wie funktioniert der dynamische 2-State-Sprungprädiktor (1-Bit-Prädiktor), und wann ist er langsamer als gar keine Sprungvorhersage?",
+      "options": [
+        "Zwei Zustände ('Taken' ↔ 'Not Taken'), Wechsel sofort nach jeder Fehlvorhersage. Bei streng alternierenden Sprüngen (T, NT, T, NT, ...) liegt er zu 100 % falsch – wenn der Flush teurer ist als einfaches Stallen, ist er langsamer.",
+        "Er wechselt erst nach zwei aufeinanderfolgenden Fehlvorhersagen und hat daher niemals Fehlvorhersagen.",
+        "Dynamische Sprungvorhersage benötigt weniger Hardware als statische Sprungvorhersage.",
+        "Er wird zur Compile-Zeit fest im Maschinencode verdrahtet."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der 1-Bit-Prädiktor (2 Zustände) schlägt bei alternierenden Sprüngen (und an jedem Ein-/Austritt kurzer Schleifen doppelt) fehl. Dynamische Vorhersage (z. B. 2-Bit-Sättigungszähler) erreicht meist >90 % Trefferquote, kostet aber deutlich mehr Chipfläche/Energie als statische."
+    },
+    {
+      "id": "mc_arch_006",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Was versteht man unter 'Delayed Branching' (Branch Delay Slot)?",
+      "options": [
+        "Der Befehl unmittelbar nach dem Sprungbefehl (im Delay Slot) wird IMMER ausgeführt, unabhängig davon, ob der Sprung genommen wird – der Compiler füllt diesen Slot idealerweise mit einem nützlichen Befehl (sonst NOP).",
+        "Der Sprungbefehl wird bewusst um 10 Taktzyklen verzögert, um Strom zu sparen.",
+        "Sprungbefehle werden erst nach Abschluss aller nachfolgenden Schleifen ausgeführt.",
+        "Die CPU speichert Sprungziele auf der Festplatte zwischen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Delayed Branching nutzt den ohnehin schon in die Pipeline geladenen Folgebefehl (Delay Slot) sinnvoll aus, statt ihn bei einem Sprung verwerfen zu müssen."
+    },
+    {
+      "id": "mc_arch_007",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "multiple",
+      "question": "Welche Probleme treten auf, wenn eine Pipeline mit sehr vielen Stufen (sehr tief) entworfen wird?",
+      "options": [
+        "Steigende Kosten bei Control Hazards: Bei einer Sprungfehlvorhersage müssen viel mehr Befehle verworfen (geflusht) werden.",
+        "Häufigere Data Hazards und ein deutlich komplexeres Forwarding-Netzwerk.",
+        "Steigender Hardware- und Zeit-Overhead durch viele Pipeline-Register (Setup-/Hold-Zeiten begrenzen den Taktgewinn) sowie schwierige Stufen-Balancierung und höherer Stromverbrauch.",
+        "Der ideale maximale Speedup $S = \\frac{n \\cdot k}{k + n - 1}$ sinkt bei steigender Stufenzahl $k$ auf unter 1."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Theoretisch nähert sich der Speedup für $n \\to \\infty$ zwar $S \\to k$ an, praktisch begrenzen aber Register-Overhead, unbalancierte Stufen, Clock Skew, Stromverbrauch und teure Flushes bei Control Hazards die sinnvolle Pipelinetiefe.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_008",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Was ist das Prinzip einer SIMD-Architektur (Single Instruction Multiple Data) im Vergleich zu VLIW (Very Long Instruction Word)?",
+      "options": [
+        "**SIMD**: Eine zentrale Steuereinheit (1 Befehlsstrom) steuert im Gleichschritt viele identische ALUs auf verschiedenen Datenströmen (z. B. GPUs, AVX, NEON). **VLIW**: Der **Compiler** bündelt mehrere unabhängige Befehle in ein sehr langes Befehlswort für parallele Funktionseinheiten (einfache HW, aber NOP-Aufblähung).",
+        "**SIMD**: Der Compiler bündelt verschiedene Befehle; **VLIW**: Alle ALUs führen zwingend denselben Befehl auf Vektoren aus.",
+        "Sowohl SIMD als auch VLIW erkennen Parallelität ausschließlich dynamisch zur Laufzeit in komplexer Out-of-Order-Hardware.",
+        "VLIW besitzt nur eine einzige ALU, die Befehle nacheinander abarbeitet."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Merke die Abgrenzung: **SIMD** = 1 Befehl gleichzeitig auf vielen Daten; **VLIW** = Compiler packt parallele Befehle statisch in ein langes Wort (einfache Hardware, schlechte Binärkompatibilität); **Superskalar** = Hardware erkennt parallele skalare Befehle dynamisch zur Laufzeit.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_009",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Was ist 'Conditional Execution' im ARM-Befehlssatz und welche Konsequenz hat sie?",
+      "options": [
+        "Befehle werden an Status-Flags (`N, Z, C, V`) geknüpft (z. B. `ADDEQ` / `IT`-Block) und nur bei erfüllter Bedingung ausgeführt – kurze `if-else`-Blöcke kommen ohne Sprünge aus, was Pipeline-Flushes spart.",
+        "Befehle werden nur ausgeführt, wenn der Cache leer ist.",
+        "Jeder Befehl wird automatisch zweimal ausgeführt, um Rechenfehler zu erkennen.",
+        "Conditional Execution verhindert ausschließlich Interrupts während der Division."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Durch bedingte Ausführung (z. B. `ADDEQ R0, R1, R2`) entfallen kurze Vorwärtssprünge → keine Control Hazards, weniger Pipeline-Flushes und kompakterer Maschinencode."
+    },
+    {
+      "id": "mc_arch_010",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "[Amdahl's Law – Klausur 2017] Der parallelisierbare Anteil eines Programms beträgt $p = 98\\%$. Wie hoch ist der theoretisch maximal mögliche Speedup $S_{\\max}$ (für $N \\to \\infty$ Prozessoren)?",
+      "options": [
+        "$S_{\\max} = 50$",
+        "$S_{\\max} = 98$",
+        "$S_{\\max} = 100$",
+        "$S_{\\max} = \\infty$"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Amdahlsches Gesetz: $S(N) = \\frac{1}{(1-p) + p/N}$. Für $N \\to \\infty$ gilt $S_{\\max} = \\frac{1}{1-p} = \\frac{1}{1 - 0{,}98} = \\frac{1}{0{,}02} = 50$.",
+      "important": true
+    },
+    {
+      "id": "mc_arch_011",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "[Amdahl's Law – Klausur 2021] Nach 5-facher Parallelisierung dauert ein Programm $7\\,\\text{s}$. Der parallelisierbare Anteil beträgt $p = \\frac{2}{3}$. Wie lange dauert das Programm auf 1 Prozessor?",
+      "options": [
+        "$15\\,\\text{s}$",
+        "$21\\,\\text{s}$",
+        "$10{,}5\\,\\text{s}$",
+        "$35\\,\\text{s}$"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rechenweg: $T_5 = T_1 \\cdot \\left((1 - \\tfrac{2}{3}) + \\tfrac{2/3}{5}\\right) = T_1 \\cdot \\left(\\tfrac{5}{15} + \\tfrac{2}{15}\\right) = T_1 \\cdot \\tfrac{7}{15} = 7\\,\\text{s} \\Rightarrow T_1 = 15\\,\\text{s}$."
+    },
+    {
+      "id": "mc_arch_012",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "[Amdahl's Law – Klausur 2020–2023] Prüfe folgende Aussagen nach dem Amdahlschen Gesetz – welche Berechnung ist vollständig korrekt?",
+      "options": [
+        "1 CPU: $9\\,\\text{s}$, 2 CPUs: $6\\,\\text{s}$ $\\Rightarrow$ serieller Anteil $= 1/3$ ($33{,}3\\%$). Und bei $T_{\\text{seriell}} = 50\\,\\text{ms}$, $T_{\\text{parallel}} = 350\\,\\text{ms}$ braucht man für $\\le 100\\,\\text{ms}$ exakt $N = 7$ Prozessoren.",
+        "1 CPU: $9\\,\\text{s}$, 2 CPUs: $6\\,\\text{s}$ $\\Rightarrow$ serieller Anteil $= 2/3$. Und für $\\le 100\\,\\text{ms}$ reichen $N = 4$ Prozessoren.",
+        "Konvergiert die Laufzeit bei sehr vielen CPUs gegen $\\frac{4}{5}N$, liegt der parallelisierbare Anteil bei $80\\%$ und $S_{\\max} = 5$.",
+        "Auf 2 baugleichen Kernen mit je halbem Takt ($f/2$) läuft jedes Programm garantiert genauso schnell wie auf 1 Kern mit vollem Takt ($f$)."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Prüfung aller 4 Fälle: (1) $T_1 = T_s + T_p = 9$, $T_2 = T_s + T_p/2 = 6 \\Rightarrow T_p = 6, T_s = 3 \\Rightarrow 3/9 = 1/3$. (2) $50 + 350/N = 100 \\Rightarrow N = 7$. (3) Bei Grenzwert $\\frac{4}{5}N$ ist der SERIELLE Anteil $80\\%$ ($S_{\\max} = 1{,}25$). (4) 2 Kerne mit $f/2$ sind wegen des seriellen Anteils (läuft doppelt so lange!) immer langsamer!"
+    },
+    {
+      "id": "mc_arch_013",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "[Amdahl's Law – Klausur 2021] Ein Programm hat $1{,}25\\,\\text{s}$ serielle Initialisierung, $6\\,\\text{s}$ perfekt parallelisierbaren Anteil und $0{,}75\\,\\text{s}$ serielles Ende. Um welchen Faktor verkürzt sich die Laufzeit bei Verdreifachung der Prozessoren?",
+      "options": [
+        "Um den Faktor **2** (von $8\\,\\text{s}$ auf $4\\,\\text{s}$).",
+        "Um den Faktor **3** (von $8\\,\\text{s}$ auf $2{,}67\\,\\text{s}$).",
+        "Um den Faktor **1,5** (von $8\\,\\text{s}$ auf $5{,}33\\,\\text{s}$).",
+        "Um den Faktor **4** (von $8\\,\\text{s}$ auf $2\\,\\text{s}$)."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Seriell: $T_s = 1{,}25 + 0{,}75 = 2\\,\\text{s}$. Alt: $T_{\\text{alt}} = 2 + 6 = 8\\,\\text{s}$. Neu (3x Prozessoren): $T_{\\text{neu}} = 2 + 6/3 = 4\\,\\text{s}$. Speedup $S = 8/4 = 2$. (Analog Klausur 04.02.2021: $0{,}25 + 0{,}75 = 1\\,\\text{s}$ seriell, $5\\,\\text{s}$ parallel, 5x Prozessoren $\\Rightarrow 6\\,\\text{s} / 2\\,\\text{s} = \\text{Faktor } 3$.)"
+    },
+    {
+      "id": "mc_arch_014",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "multiple",
+      "question": "Welche vier Merkmale sind charakteristisch für eine RISC-Architektur?",
+      "options": [
+        "Kleiner, einfacher Befehlssatz mit fester Befehlslänge.",
+        "Load/Store-Architektur (nur Load/Store greifen auf den Hauptspeicher zu; ALU arbeitet rein auf Registern).",
+        "Großer, einheitlicher Registersatz und Ausführung der meisten Befehle in einem Taktzyklus (ideal für Pipelining).",
+        "Sehr komplexe, variabel lange Befehle, die direkt im Hauptspeicher rechnen und über ein Mikroprogramm gesteuert werden."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Option 4 beschreibt CISC statt RISC! Weitere Architektur-Begriffe aus Altklausuren: Minimalitätsprinzip (nur nötige Hardware, häufige Befehle optimieren), Semantische Lücke (Abstand Hochsprache ↔ Maschinensprache)."
+    },
+    {
+      "id": "mc_mem_001",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie ist eine 32-Bit IEEE-754 Gleitkommazahl (Single Precision) aufgebaut?",
+      "options": [
+        "1 Bit Vorzeichen ($S$), 8 Bit Exponent ($E'$ mit Bias 127, wahrer Exponent $E = E' - 127$), 23 Bit Mantisse ($M$, mit impliziter führender `1.` / Hidden Bit): $(-1)^S \\cdot 1{,}M \\cdot 2^{E'-127}$.",
+        "1 Bit Vorzeichen, 7 Bit Exponent (Bias 63), 24 Bit Mantisse.",
+        "2 Bit Vorzeichen, 10 Bit Exponent (Zweierkomplement), 20 Bit Mantisse.",
+        "1 Bit Vorzeichen, 11 Bit Exponent (Bias 1023), 20 Bit Mantisse."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Exakte Aufteilung bei 32-Bit IEEE-754 Single Precision: $1 + 8 + 23 = 32\\text{ Bit}$ mit Bias 127 (Achtung: 1+11+52 = 64 Bit wäre Double Precision). Sonderfälle: $E'=0$ (Null/denormalisiert), $E'=255$ ($\\pm\\infty$ oder NaN).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_002",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie wird der 32-Bit-Wert `0x12345678` ab Adresse $n$ im byte-adressierten Speicher bei Big-Endian vs. Little-Endian abgelegt, und was bedeutet Word Alignment (bei 4-Byte-Wörtern)?",
+      "options": [
+        "Big-Endian: `12 34 56 78` (MSB an kleinster Adresse); Little-Endian: `78 56 34 12` (LSB an kleinster Adresse). Word Alignment bedeutet: $\\text{Adresse} \\bmod 4 = 0$.",
+        "Big-Endian: `78 56 34 12`; Little-Endian: `12 34 56 78`. Word Alignment bedeutet: $\\text{Adresse} \\bmod 2 = 1$.",
+        "Big-Endian speichert immer 64 Bit, Little-Endian nur 8 Bit.",
+        "Word Alignment bedeutet, dass alle Bytes im Speicher alphabetisch sortiert sind."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Eselsbrücke: **Big**-Endian = **Big** End (MSB) zuerst (kleinste Adresse); **Little**-Endian = **Little** End (LSB) zuerst. Durch Word Alignment ($\\text{Adresse} \\bmod 4 = 0$, letzte 2 Bits `00`) kann die CPU ein 32-Bit-Wort in einem einzigen Speicherzugriff laden.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_003",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert ein hierarchischer 2-Ebenen Carry-Lookahead-Addierer (CLA, z. B. 16 Bit aus vier 4-Bit-Blöcken) und was ist sein Vorteil?",
+      "options": [
+        "Ebene 1 berechnet in jedem 4-Bit-Block lokal $g_i = x_i y_i$, $p_i = x_i \\oplus y_i$, die lokalen Summen sowie Gruppen-Generate $G_k^I$ und Gruppen-Propagate $P_k^I$. Ebene 2 berechnet daraus parallel alle Block-Carries ($C_4, C_8, C_{12}, C_{16}$) ohne Ripple → Laufzeit $O(\\log n)$ bei begrenztem Fan-In.",
+        "Die Carries laufen seriell von Bit 0 bis Bit 15 durch alle Volladdierer durch → Laufzeit $O(n)$.",
+        "Ebene 1 speichert Carries in einem Register und addiert sie erst im nächsten Takt.",
+        "Ein CLA kann ausschließlich 4-Bit-Zahlen addieren und ist nicht erweiterbar."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der hierarchische CLA vermeidet den zu großen Fan-In eines flachen 16-Bit-CLA, behält aber die logarithmische Laufzeit $O(\\log n)$ bei, indem Ebene 2 über $G_k^I$ und $P_k^I$ alle Block-Überträge parallel ermittelt.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_004",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Was ist das Prinzip der Carry-Save-Addition (CSA) und was sind die zwei wichtigsten Konzepte für Hochgeschwindigkeitsmultiplizierer?",
+      "options": [
+        "CSA reduziert 3 Eingangsvektoren über $n$ parallele Volladdierer ohne horizontale Carry-Propagation in 2 Vektoren (Summe + Carry) in $O(1)$-Zeit. Multiplizierer-Konzepte: (1) Teilprodukt-Reduktion (z. B. Booth-Recoding) und (2) schnelle parallele Summation (CSA-Baum / Wallace- oder Dadda-Tree / 4-zu-2-Reducer + abschließender CLA).",
+        "CSA leitet Carries seriell durch und halbiert die Anzahl der Volladdierer. Multiplizierer nutzen immer nur sequenzielles Add-and-Shift.",
+        "CSA multipliziert 3 Zahlen in einem Takt ohne Addition.",
+        "Hochgeschwindigkeitsmultiplizierer nutzen ausschließlich Floating-Point-Divisionen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein CSA braucht nur die Laufzeit eines einzigen Volladdierers ($O(1)$, unabhängig von $n$!). Ein 4-zu-2-Reducer (2 serielle FAs, 4 Eingänge + $c_{\\text{in}}$ → Summe + Carry + $c_{\\text{out}}$ unabhängig von $c_{\\text{in}}$) bietet logarithmische Baumtiefe und ein sehr reguläres Chip-Layout.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_005",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert ein sequentieller Dividierer (Restoring Division) für $n$-Bit-Zahlen?",
+      "options": [
+        "Ein $2n$-Bit Rest-/Quotienten-Schieberegister wird in jedem der $n$ Takte um 1 Bit nach links geschoben und der Divisor vom oberen Teil (Rest) subtrahiert: Bei Ergebnis $\\ge 0$ wird Quotientenbit = `1` gesetzt; bei $< 0$ wird Quotientenbit = `0` gesetzt und der Divisor wieder addiert (Rest wiederhergestellt).",
+        "Er berechnet alle $n$ Quotientenbits rein kombinatorisch in einem einzigen Taktzyklus.",
+        "Er verschiebt das Register nach rechts und multipliziert in jedem Schritt mit dem Divisor.",
+        "Er nutzt einen Wallace-Tree aus 4-zu-2-Reducern ohne Steuerwerk."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der sequentielle Dividierer (Shift-and-Subtract) bildet die schriftliche Binärdivision in Hardware nach: wenig Chipfläche (Divisor-Register, $2n$-Bit-Schieberegister, Addierer/Subtrahierer, Steuerwerk/Zähler), benötigt dafür $n$ Taktzyklen.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_006",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Welche Zuordnung der Speicherhierarchie mit typischen Zugriffszeiten in Prozessortaktzyklen ist realistisch?",
+      "options": [
+        "CPU-Register: ~1 Takt | L1-Cache: ~1–4 Takte | L2-Cache: ~10–20 Takte | L3-Cache: ~30–50 Takte | DRAM: ~100–300 Takte | SSD/HDD: ~$10^4$ bis Millionen Takte.",
+        "CPU-Register: ~20 Takte | L1-Cache: ~100 Takte | DRAM: ~1 Takt | SSD: ~50 Takte.",
+        "Register und DRAM sind beide exakt 1 Takt schnell; nur die SSD ist langsamer.",
+        "L1-Cache ist langsamer als DRAM, hat dafür aber die größte Speicherkapazität."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Speicherhierarchie (Pyramide: oben klein/schnell/teuer, unten groß/langsam/billig) nutzt räumliche und zeitliche Lokalität, um im Mittel nahezu Register-/Cache-Geschwindigkeit bei großer Hauptspeicherkapazität zu erreichen.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_007",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "multiple",
+      "question": "Welche Aussagen zum Vergleich von SRAM und DRAM treffen zu?",
+      "options": [
+        "SRAM nutzt 6-Transistor-Flip-Flops (2 kreuzgekoppelte Inverter + 2 Zugriffstransistoren), ist sehr schnell, braucht keinen Refresh, ist aber teuer und hat geringe Dichte (Cache).",
+        "DRAM nutzt 1 Transistor + 1 Kondensator (1T1C), hat sehr hohe Dichte und ist günstig (Hauptspeicher), benötigt aber periodische Refresh-Zyklen und zerstörendes Lesen (sofortiges Zurückschreiben).",
+        "DRAM-Adress-Multiplexing (Row/Column über RAS/CAS) halbiert die Anzahl der Adress-Pins (Vorteil), erhöht aber die Zugriffslatenz durch 2-phasige Übertragung (Nachteil).",
+        "DRAM benötigt keinen Refresh und ist schneller als SRAM."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "DRAM-Kondensatoren entladen sich durch Leckströme → regelmäßiger Refresh zwingend nötig. SRAM hält Daten stabil, solange Versorgungsspannung anliegt.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_008",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie ist ein ROM aufgebaut und wie unterscheiden sich PROM, EPROM und EEPROM?",
+      "options": [
+        "ROM: Adressdecoder + nichtflüchtige Speichermatrix (Dioden/Transistoren). **PROM**: einmalig programmierbar (Fuses); **EPROM**: per UV-Licht komplett löschbar (Quarzfenster, Floating-Gate); **EEPROM**: elektrisch und sogar byteweise lösch-/wiederbeschreibbar.",
+        "**PROM** ist flüchtig wie SRAM; **EPROM** wird magnetisch gelöscht; **EEPROM** ist nur einmalig beschreibbar.",
+        "**EEPROM** muss zum Löschen ausgebaut und mit UV-Licht bestrahlt werden.",
+        "Alle ROM-Typen verlieren beim Ausschalten der Versorgungsspannung sofort ihren Inhalt."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ROM-Varianten sind nichtflüchtig: PROM (einmalig/Fuses) → EPROM (UV-Licht-Löschung) → EEPROM (elektrisch, byteweise im eingebauten Zustand lösch- und beschreibbar).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_009",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Worin liegt der Unterschied zwischen Write-Through und Copy-Back (Write-Back) bei Caches, und wozu dient das Dirty-Bit?",
+      "options": [
+        "**Write-Through**: schreibt sofort in Cache UND Hauptspeicher (immer konsistent, aber hoher Busverkehr/langsamer). **Copy-Back**: schreibt nur in den Cache und setzt das **Dirty-Bit**; erst bei Verdrängung wird zurückgeschrieben (schneller, weniger Buslast, aber temporäre Inkonsistenz).",
+        "**Write-Through** nutzt das Dirty-Bit; **Copy-Back** schreibt bei jedem Takt immer direkt in den Hauptspeicher.",
+        "**Copy-Back** funktioniert nur bei Direct-Mapped-Caches, **Write-Through** nur bei voll-assoziativen Caches.",
+        "Das Dirty-Bit zeigt an, dass eine Cache-Zeile leer (ungültig) ist."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cache-Metadaten neben den Nutzdaten: Tag-Bits, Valid-Bit (gültig?), Dirty-Bit (bei Copy-Back: geändert?), ggf. LRU-Bits. Copy-Back spart besonders bei wiederholtem Überschreiben derselben Variable enorm viel Busverkehr.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_010",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "multiple",
+      "question": "Welche Aussagen zu Direct Mapping, Associative Mapping, VIPT sowie Inclusive/Exclusive Caches sind korrekt?",
+      "options": [
+        "Voll-assoziatives Mapping vermeidet Konflikt-Misses (und ein leerer voll-assoziativer Cache füllt sich früher komplett als ein Direct-Mapped-Cache), benötigt aber einen Tag-Komparator pro Zeile + Ersetzungsstrategie (z. B. LRU).",
+        "Direct Mapping hat den geringsten Hardwareaufwand (nur 1 Komparator), leidet aber unter Konflikt-Misses (Thrashing).",
+        "Ein **VIPT-Cache** (Virtually Indexed, Physically Tagged) indexiert mit virtuellen Bits parallel zur TLB-Übersetzung und vergleicht den physischen Tag → schnell wie virtuell, aber ohne Kontextwechsel-Aliasing-Probleme.",
+        "Bei einem **Exclusive Cache** sind alle Daten des L1-Caches zwingend als Kopie auch im L2-Cache enthalten."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Genau umgekehrt bei Option 4: **Inclusive** = L1-Daten liegen auch als Kopie im L2; **Exclusive** = jeder Block liegt entweder im L1 ODER im L2 (maximiert die nutzbare Gesamtkapazität).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_011",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "[Rechenaufgabe Cache – Klausur 2020] Ein Hauptspeicher hat $2048\\,\\text{Byte}$ ($1\\,\\text{Byte}$/Block), der Cache hat 8 Stellen (Zeilen). Wie groß ist der Tag und wie viele Stellen werden durchsucht bei (a) Direct-Mapped und (b) Voll-Assoziativ?",
+      "options": [
+        "$2048 = 2^{11}$ (11-Bit-Adresse). (a) Direct-Mapped: 3 Bit Index, **8 Bit Tag**, nur **1 Stelle** wird angeschaut. (b) Voll-Assoziativ: 0 Bit Index, **11 Bit Tag**, **alle 8 Stellen** werden parallel angeschaut.",
+        "(a) Direct-Mapped: 8 Bit Index, 3 Bit Tag, alle 8 Stellen. (b) Voll-Assoziativ: 3 Bit Index, 8 Bit Tag, 1 Stelle.",
+        "(a) Direct-Mapped: 4 Bit Index, 7 Bit Tag, 2 Stellen. (b) Voll-Assoziativ: 11 Bit Tag, 1 Stelle.",
+        "In beiden Fällen beträgt die Tag-Länge exakt 16 Bit."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Adressbreite $= \\log_2(2048) = 11\\text{ Bit}$. Direct-Mapped mit $8 = 2^3$ Zeilen braucht 3 Index-Bits → $11 - 3 = 8$ Tag-Bits (1 Komparator). Voll-assoziativ hat keinen Index → alle 11 Bit sind der Tag (8 parallele Komparatoren).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_012",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "[Rechenaufgabe Cache – Klausur 2022 & 2023] Hauptspeicher $= 64\\,\\text{kiB}$ ($2^{16}\\,\\text{B}$), Cache $= 1\\,\\text{kiB}$ ($1024$ Zeilen à $1\\,\\text{B}$). Wie viele Vergleicher (und welche Tag-Bitbreite) braucht ein (a) voll-assoziativer, (b) direct-mapped und (c) 4-fach satzassoziativer Cache?",
+      "options": [
+        "(a) 1024 Vergleicher à 16 Bit | (b) 1 Vergleicher à 6 Bit | (c) 4 Vergleicher à 8 Bit",
+        "(a) 1 Vergleicher à 16 Bit | (b) 1024 Vergleicher à 6 Bit | (c) 256 Vergleicher à 8 Bit",
+        "(a) 1024 Vergleicher à 10 Bit | (b) 1 Vergleicher à 10 Bit | (c) 4 Vergleicher à 4 Bit",
+        "(a) 64 Vergleicher à 16 Bit | (b) 4 Vergleicher à 8 Bit | (c) 8 Vergleicher à 6 Bit"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "16-Bit-Adresse, 0 Offset-Bits: (a) Voll-assoziativ: 1024 Zeilen → 1024 Vergleicher à 16 Bit. (b) Direct-Mapped: $\\log_2(1024)=10$ Index-Bits → 1 Vergleicher à $16-10=6$ Bit. (c) 4-fach: $1024/4 = 256 = 2^8$ Sätze (8 Index-Bits) → 4 Vergleicher à $16-8=8$ Bit. (Analog 2023: 8192 B / 128 B → 2-fach: 2×7 Bit, 4-fach: 4×8 Bit, 8-fach: 8×9 Bit!)"
+    },
+    {
+      "id": "mc_mem_013",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "multiple",
+      "question": "Welche Aufgaben haben die Memory Management Unit (MMU), der Translation Lookaside Buffer (TLB) und was ist ein Page Fault?",
+      "options": [
+        "MMU-Aufgaben: (1) Adressübersetzung (virtuell → physisch), (2) Speicherschutz (User/Kernel, R/W/X, Prozessisolation), (3) Erkennung von Page Faults und Cache-Attributen.",
+        "Der TLB ist ein kleiner, schneller, **voll-assoziativer** Cache in der MMU für zuletzt genutzte Seitenübersetzungen; er muss voll-assoziativ sein, damit verstreute Seiten (Code, Stack, Heap) kein Thrashing (teure Page Table Walks) verursachen.",
+        "Ein Page Fault ist eine Exception der MMU, wenn eine angeforderte virtuelle Seite nicht im RAM liegt (Valid-Bit = 0) → das OS lädt sie vom Massenspeicher nach und setzt den Befehl fort.",
+        "Der TLB speichert die eigentlichen Maschinencodes der ISR-Funktionen."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "MMU + TLB sind absolute Dauerbrenner in jeder Microcomputer-Prüfung! Bei einem TLB-Hit entfällt der extrem langsame Zugriff auf die Seitentabelle (Page Table) im Hauptspeicher.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_014",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert ein Software-Breakpoint im Debugger (Setzen, Auslösen und Fortsetzen)?",
+      "options": [
+        "Der Debugger sichert den Originalbefehl $I_i$ und ersetzt ihn durch `TRAP`/`BKPT`. Bei Ausführung übernimmt der Debugger. Zum Fortsetzen wird $I_i$ zurückgeschrieben, temporär ein `TRAP` an $I_{i+1}$ gesetzt (Single-Step), $I_i$ ausgeführt, und danach der `TRAP` wieder an $I_i$ platziert.",
+        "Der Debugger löscht das gesamte Programm aus dem RAM und kompiliert es bis zur Breakpoint-Zeile neu.",
+        "Ein Software-Breakpoint schaltet physisch die Versorgungsspannung der CPU ab.",
+        "Software-Breakpoints funktionieren ausschließlich im nicht beschreibbaren ROM/Flash, Hardware-Breakpoints nur im RAM."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Genau umgekehrt bei Option 4: Software-Breakpoints (`TRAP`/`BKPT`) ersetzen Code im RAM; für Flash/ROM verwendet man **Hardware-Breakpoints** (Adresskomparatoren, die laufend den PC vergleichen).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_015",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "multiple",
+      "question": "Welche Aussagen zu Interrupt Service Routines (ISR), Interrupt-Vektoren und Betriebssystem-Aufgaben von Interrupts sind korrekt?",
+      "options": [
+        "Eine ISR besteht typischerweise aus: (1) **Prolog** (Kontext/Register sichern), (2) **Body** (kurze Ereignisbearbeitung & Flag löschen) und (3) **Epilog** (Register wiederherstellen & `RETI`).",
+        "Das Betriebssystem nutzt Interrupts u. a. für: (1) Preemptive Multitasking (Timer-Interrupt), (2) asynchrone I/O ohne Polling (Tastatur/Festplatte) und (3) DMA-Abschlussmeldungen sowie System Calls (Traps).",
+        "Ein Interrupt Vector identifiziert einen Interrupt bzw. liefert über die Interrupt-Vektortabelle den Adress-Offset / die Startadresse zur passenden ISR.",
+        "Ein Interrupt Vector ist die Liste der Funktionsparameter, die einer ISR übergeben werden."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Option 4 war eine bekannte Klausur-Falle (0 Punkte!). Ein Interrupt Vector ist KEINE Parameterliste, sondern ein Identifikationscode/Index bzw. Adress-Offset zur ISR-Startadresse.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_016",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Was unterscheidet Memory-Mapped I/O (MMIO) von Port-Mapped I/O (Isolated I/O)?",
+      "options": [
+        "MMIO legt Peripherieregister in denselben Adressraum wie den Hauptspeicher (normale Load/Store-Befehle & C-Pointer nutzbar, aber kleinerer RAM-Adressraum & Cache für I/O aus). Port-Mapped I/O nutzt einen eigenen Adressraum mit speziellen Befehlen (`IN`/`OUT`).",
+        "MMIO benötigt spezielle `IN`/`OUT`-Maschinenbefehle, während Port-Mapped I/O normale Speicherbefehle verwendet.",
+        "Bei MMIO wird der Cache für Peripherieregister immer dauerhaft aktiviert, um Sensordaten zu puffern.",
+        "ARM-Mikrocontroller wie der STM32 verwenden ausschließlich Port-Mapped I/O."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ARM/STM32 nutzt klassisches Memory-Mapped I/O (z. B. `GPIOA->ODR`), während x86 historisch zusätzlich Port-Mapped I/O (`IN`/`OUT`) unterstützt.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_017",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert ein Stack (FILO/LIFO) im Vergleich zu einer Queue (FIFO), und wie viele Zeiger benötigt jeder?",
+      "options": [
+        "Stack (LIFO/FILO): benötigt **1 Zeiger** (Stack Pointer `SP`), genutzt für Rücksprungadressen, Kontextsicherung bei Interrupts, lokale Variablen und Parameter. FIFO (Queue): benötigt **2 Zeiger** (Head/Lesezeiger und Tail/Schreibzeiger).",
+        "Stack benötigt 2 Zeiger, FIFO benötigt 1 Zeiger.",
+        "Ein Stack arbeitet nach dem First-In-First-Out-Prinzip und liegt im ROM.",
+        "Beide benötigen 4 Zeiger und werden ausschließlich in der MMU verwendet."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stack = LIFO (`PUSH`/`POP`, 1 Zeiger `SP`). FIFO = Queue (2 Zeiger: Read/Head & Write/Tail).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_018",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Welche Zuordnung der vier typischen Adressierungsarten (Addressing Modes) zu ihren Beispielen ist korrekt?",
+      "options": [
+        "Immediate: `ADD R1, R2, #5` | Register: `ADD R1, R2, R3` | Direct/Absolute: `LOAD R1, [0x1000]` | Register Indirect/Indexed: `LDR R1, [R2, #4]`",
+        "Immediate: `LOAD R1, [0x1000]` | Register: `ADD R1, R2, #5` | Direct: `ADD R1, R2, R3` | Indirect: `NOP`",
+        "Immediate: `ADD R1, R2, R3` | Register: `LDR R1, [R2, #4]` | Direct: `ADD R1, R2, #5` | Indirect: `LOAD R1, [0x1000]`",
+        "Alle vier Adressierungsarten greifen ausschließlich auf Konstanten im Befehlswort zu."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Immediate = Konstante direkt im Befehl (`#5`); Register = Operanden in Registern; Direct = feste Speicheradresse im Befehl; Register Indirect/Indexed = Basisadresse steht in einem Register (optional + Offset).",
+      "important": true
+    },
+    {
+      "id": "mc_mem_019",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie ist ein NOR-RS-Latch aufgebaut und wie lautet seine Wahrheitstabelle?",
+      "options": [
+        "Zwei kreuzgekoppelte NOR-Gatter: `S=0, R=0` → Speichern; `S=1, R=0` → Setzen (`Q=1, /Q=0`); `S=0, R=1` → Rücksetzen (`Q=0, /Q=1`); `S=1, R=1` → **Verbotener Zustand** (`Q=/Q=0`, bei gleichzeitigem Wechsel auf `0,0` undefiniertes Schwingen).",
+        "Zwei in Serie geschaltete UND-Gatter; `S=1, R=1` ist der normale Speicherzustand.",
+        "Zwei kreuzgekoppelte NOR-Gatter; `S=0, R=0` ist der verbotene Zustand.",
+        "Ein einzelner Inverter mit Rückkopplung; speichert 4 Bit gleichzeitig."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Beim NOR-RS-Latch (aktiv-high) ist `S=1, R=1` verboten (beide Ausgänge werden 0; beim gleichzeitigen Loslassen auf `0,0` entsteht eine Race Condition). Bei einem NAND-RS-Latch (aktiv-low) wäre `S=0, R=0` verboten.",
+      "important": true
+    },
+    {
+      "id": "mc_mem_020",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "multiple",
+      "question": "Welche Aussagen zu Systemkonzepten (E/A-Transfer, Linker, `asm()`, Semaphore, DSP) sind korrekt?",
+      "options": [
+        "Datenaustausch zwischen Speicher und E/A erfolgt über (1) Polling, (2) Interrupt-gesteuerte E/A oder (3) DMA (direkt ohne CPU-Beteiligung).",
+        "Der **Linker** fügt Objektdateien (`.o`) und Bibliotheken zu einer ausführbaren Datei zusammen, löst externe Symbole auf und weist endgültige Adressen zu (Relokation); `asm()` bettet Inline-Assembler in C/C++ ein.",
+        "Zwei Hauptaufgaben von **Semaphoren**: (1) Gegenseitiger Ausschluss (Mutual Exclusion) und (2) Synchronisation zwischen Prozessen/Threads.",
+        "Ein 500-MHz-DSP kann bei Signalverarbeitung langsamer als ein 2-GHz-Pentium 4 sein, weil DSPs keine Hardware-MAC-Einheiten und keine Harvard-Architektur besitzen."
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Genau umgekehrt bei Option 4: Ein 500-MHz-DSP ist bei Signal-/Grafikaufgaben oft SCHNELLER als ein 2-GHz-Allzweckprozessor, WEIL er Hardware-MAC-Einheiten (1 Takt), echte Harvard-Architektur, Zero-Overhead-Loops und SIMD besitzt!"
+    },
+    {
+      "id": "mc_vhdl_040",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche Aussagen zur Deklaration von Konstanten (`constant`) in VHDL ist richtig?",
+      "options": [
+        "`constant BUS_WIDTH : integer := 8;` ist in Entity, Architecture, Package, Process, Procedure und Function erlaubt.",
+        "Konstanten werden mit `<=` zugewiesen und dürfen zur Laufzeit im Prozess überschrieben werden.",
+        "Konstanten dürfen ausschließlich in Packages deklariert werden.",
+        "Eine Konstante darf keinen Datentyp besitzen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Konstanten werden mit `:=` initialisiert (`constant NAME : TYP := WERT;`), sind unveränderlich und in allen Deklarationsbereichen (Entity, Architecture, Package, Process, Procedure, Function) zulässig."
+    },
+    {
+      "id": "mc_vhdl_041",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Was passiert im Discrete-Event-Simulator von VHDL, wenn ein Ereignis bei $t = 5\\,\\text{ns}$ `A <= '1'` ausführt und nebenläufig `B <= not A after 2 ns;` steht?",
+      "options": [
+        "Sobald das Event $(A='1',\\; t=5\\,\\text{ns})$ abgearbeitet wird, weckt der Simulator die Zuweisung für `B` auf und trägt dynamisch das neue Event $(B='0',\\; t=7\\,\\text{ns})$ in die Event List ein.",
+        "Alle Events für `B` bis Simulationsende werden bereits statisch vor $t = 0$ vorausberechnet.",
+        "`B` ändert sich sofort bei $t = 5\\,\\text{ns}$, weil `after` in der Simulation ignoriert wird.",
+        "Es entsteht ein Delta-Fehler, da `after` nicht mit `not` kombiniert werden darf."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Genau so wird die Event List im Discrete-Event-MoC dynamisch zur Laufzeit gefüllt: Jedes abgearbeitete Event weckt sensitive Prozesse/Anweisungen auf, die neue Events mit Zeitstempel $t + \\text{delay}$ (oder $t + 1\\delta$) einsortieren."
+    },
+    {
+      "id": "mc_vhdl_042",
+      "chapter": "3. VHDL: Sequenziell, FSM & Speicher",
+      "type": "single",
+      "question": "Was ist der Unterschied zwischen einem klassischen Mealy-Automaten und einem synchronen Mealy-Automaten in VHDL?",
+      "options": [
+        "Beim klassischen Mealy hängen die Ausgänge kombinatorisch von Zustand und Eingängen ab (sofortige Reaktion, aber Glitch-Gefahr). Beim synchronen Mealy werden die Ausgänge als `next_data_out` im `p_seq`-Prozess getaktet gepuffert (glitchfrei, 1 Takt verzögert).",
+        "Ein synchroner Mealy-Automat hat keinen Takt und keine Flip-Flops.",
+        "Ein klassischer Mealy-Automat hat keine Eingänge.",
+        "Es gibt keinen Unterschied; beide Bezeichnungen meinen einen Moore-Automaten."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In Folie 08 (`08_VHDL_FSM.pdf`) werden klassischer Mealy (asynchroner Ausgang aus `p_comb`) und synchroner Mealy (Ausgänge im `p_seq` über `next_data_out` registriert) unterschieden."
+    },
+    {
+      "id": "mc_stm_042",
+      "chapter": "6. STM32: GPIO, Timer & PWM",
+      "type": "single",
+      "question": "Was bewirken die STM32-Standard-Library-Befehle `GPIO_SetBits(GPIOA, GPIO_Pin_5);`, `TIM_Cmd(TIM2, DISABLE);` und `TIM_ITConfig(TIM2, TIM_IT_Update, ENABLE);`?",
+      "options": [
+        "`GPIO_SetBits` setzt Bit 5 im `ODR` von `GPIOA`; `TIM_Cmd(..., DISABLE)` stoppt Timer 2; `TIM_ITConfig(..., ENABLE)` erlaubt Timer 2, Update-Interrupts zu erzeugen (zusätzlich ist NVIC-Konfiguration nötig).",
+        "`GPIO_SetBits` schaltet den Bus-Takt von `GPIOA` ein; `TIM_Cmd` löscht das Pending-Bit; `TIM_ITConfig` aktiviert automatisch auch den NVIC.",
+        "`GPIO_SetBits` liest den Pin-Status aus `IDR`; `TIM_Cmd` setzt den Prescaler; `TIM_ITConfig` startet den ADC.",
+        "Alle drei Befehle sind nur im Standby-Modus wirksam."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Merke besonders aus den TUWEL-Tests: `TIM_ITConfig` gibt den Interrupt nur timer-seitig frei – für den tatsächlichen ISR-Aufruf muss zusätzlich der NVIC konfiguriert und mit `NVIC_Init` initialisiert werden!"
+    },
+    {
+      "id": "mc_stm_043",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Nenne drei generelle Maßnahmen zur Optimierung des Stromverbrauchs eines STM32 und ihre jeweilige Auswirkung auf die Software.",
+      "options": [
+        "(1) Taktfrequenz senken (Timer/Baudraten anpassen), (2) Clock Gating / ungenutzte Peripherie im RCC aus & freie GPIOs auf Analog-Mode (Peripherie vor Nutzung einschalten), (3) Low-Power-Modi nutzen (Wake-up-Quellen konfigurieren; nach Standby kompletter Neustart).",
+        "(1) Alle GPIOs auf Output Push-Pull High setzen, (2) Takt auf Maximum (72 MHz) erhöhen, (3) Busy-Waiting-Schleifen verwenden.",
+        "(1) Watchdog abschalten, (2) Flash-Speicher löschen, (3) NVIC deaktivieren.",
+        "Der Stromverbrauch lässt sich per Software beim STM32 nicht beeinflussen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Alle drei Maßnahmen sind klassische Prüfungsfragen: Takt runter, ungenutzte Peripherie-Takte aus + ungenutzte Pins auf Analog (verhindert Floating-Querströme am Schmitt-Trigger), und gezielter Einsatz von Sleep/Stop/Standby."
+    },
+    {
+      "id": "mc_arch_015",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Warum haben neuronale Netze keinen 'Von-Neumannschen Flaschenhals'?",
+      "options": [
+        "Speicher (Synapsengewichte) und Verarbeitung (Neuronen) sind nicht getrennt, sondern lokal und massiv parallel miteinander verknüpft – es gibt keinen zentralen seriellen Bus zwischen CPU und Hauptspeicher.",
+        "Neuronale Netze benötigen überhaupt keinen Speicher.",
+        "Sie arbeiten mit einer unendlich hohen Taktfrequenz.",
+        "Sie verwenden Port-Mapped I/O statt Memory-Mapped I/O."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bei der Von-Neumann-Architektur begrenzt der gemeinsame Bus zwischen Speicher und CPU den Datendurchsatz (Flaschenhals). Neuronale Netze verarbeiten Informationen lokal dort, wo die Gewichte gespeichert sind."
+    },
+    {
+      "id": "mc_arch_016",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "Was sind vier gängige Metriken/Methoden zur Leistungsbeurteilung von Prozessoren und vier Vorteile eines Schichtenmodells?",
+      "options": [
+        "Leistung: (1) Taktfrequenz (allein wenig aussagekräftig), (2) MIPS / CPI, (3) FLOPS, (4) Benchmarks (SPEC, CoreMark). Schichtenmodell: Modularität, Austauschbarkeit, Hardware-Abstraktion/Portabilität, einfachere Wartung/Teamarbeit.",
+        "Leistung: nur die Anzahl der Pins und die Chipfläche. Schichtenmodell: höhere Taktfrequenz und geringerer Stromverbrauch.",
+        "Leistung: nur die Größe des EEPROM. Schichtenmodell: macht Betriebssysteme überflüssig.",
+        "MIPS allein beschreibt die reale Anwendungsgeschwindigkeit immer exakt."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Klassische Altklausur-Theoriefragen: Taktfrequenz oder MIPS allein sind wegen unterschiedlicher Befehlssätze (RISC vs. CISC) und Speicherlatenzen nicht ausreichend – reale Benchmarks (wie SPEC) sind am aussagekräftigsten."
+    },
+    {
+      "id": "mc_mem_021",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert ein assoziativer Speicher (CAM – Content Addressable Memory) und wo kommt er in CPUs zum Einsatz?",
+      "options": [
+        "Adressierung erfolgt über den **Inhalt** (Suchmuster/Tag) statt über eine Adresse: Hardware-Komparatoren vergleichen das Suchmuster parallel mit allen Einträgen. Einsatz: voll-assoziative Caches und der **TLB**.",
+        "Adressierung erfolgt streng sequenziell wie bei einem Magnetband. Einsatz: Massenspeicher.",
+        "Ein CAM kann Daten nur einmalig speichern und nie wieder lesen.",
+        "Ein CAM ist ein anderes Wort für einen seriellen UART-Puffer."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ein CAM durchsucht alle gespeicherten Tags in einem Takt parallel per Komparator – exakt das Funktionsprinzip von voll-assoziativen Caches und dem TLB in der MMU."
+    },
+    {
+      "id": "mc_mem_022",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Wie funktioniert eine Mikroprogrammsteuerung im Steuerwerk einer CPU?",
+      "options": [
+        "Jeder Maschinenbefehl wird durch ein kleines internes Mikroprogramm im schnellen Control Store ausgeführt; jeder Mikrobefehl steuert direkt die internen Steuersignale (Multiplexer, ALU, Register) für einen Takt.",
+        "Jeder Maschinenbefehl wird von einem externen Betriebssystem-Treiber auf der Festplatte interpretiert.",
+        "Alle Steuersignale werden zufällig durch ein LFSR erzeugt.",
+        "Mikroprogrammsteuerung ist ein Synonym für Compiler-Optimierung."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Im Gegensatz zum fest verdrahteten Steuerwerk (typisch für RISC) nutzt ein mikroprogrammiertes Steuerwerk (typisch für komplexe CISC-Befehle) einen internen Mikroprogrammspeicher (Control Store)."
+    },
+    {
+      "id": "mc_mem_023",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "[Rechenaufgabe Cache – Klausur 2020] Ein Hauptspeicher hat $4096\\,\\text{Byte}$ ($1\\,\\text{Byte}$/Block), der Cache hat 8 Stellen. Für die Adresse `0x777` (binär `0111 0111 0111`): Wie lauten Index und Tag im Direct-Mapped Cache?",
+      "options": [
+        "12-Bit-Adresse: Index = untere 3 Bit = `111` (Stelle 7), Tag = obere 9 Bit = `011101110`; es wird nur an Stelle 7 nachgeschaut.",
+        "Index = obere 3 Bit = `011` (Stelle 3), Tag = untere 9 Bit = `101110111`.",
+        "Index = `000` (Stelle 0), Tag = `0x777`, es werden alle 8 Stellen durchsucht.",
+        "Index = 4 Bit, Tag = 8 Bit, Stelle 15 wird durchsucht."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "$4096 = 2^{12}$ → 12-Bit-Adresse (`011101110` | `111`). Bei 8 Cache-Zeilen ($2^3$) sind die untersten 3 Bits der Index (`111` = 7) und die oberen 9 Bits der Tag (`011101110`). Im voll-assoziativen Cache gäbe es keinen Index (12-Bit-Tag `0x777`, alle 8 Stellen durchsuchen)."
+    },
+    {
+      "id": "mc_mem_024",
+      "chapter": "10. Arithmetik, Caches, Speicher & MMU/TLB",
+      "type": "single",
+      "question": "Was versteht man unter Speicher-Interleaving und bei welchen Speichern wird es eingesetzt?",
+      "options": [
+        "Aufeinanderfolgende Speicheradressen werden auf mehrere unabhängige Speicherbänke verteilt, um parallele/überlappende Zugriffe und höheren Durchsatz zu erreichen – vor allem bei DRAM-Modulen, aber auch SRAM/Flash-Bänken.",
+        "Das vollständige Abschalten des Hauptspeichers im Sleep-Modus.",
+        "Das Mischen von Big-Endian und Little-Endian innerhalb eines 32-Bit-Wortes.",
+        "Ein Verfahren, um den Refresh-Zyklus bei SRAM zu verkürzen."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Durch Multi-Bank-Interleaving kann Bank 1 bereits die nächste Adresse vorbereiten, während Bank 0 noch Daten liefert – das steigert die effektive Speicherbandbreite."
+    },
+    {
+      "id": "mc_stm_044",
+      "chapter": "7. STM32: NVIC, EXTI & Interrupts",
+      "type": "single",
+      "question": "Während `main()` läuft, treten **gleichzeitig** `Interrupt A` (höhere Gruppenpriorität, niedrigere Subpriorität) und `Interrupt B` (niedrigere Gruppenpriorität, höhere Subpriorität) auf. Was geschieht?",
+      "options": [
+        "Der NVIC vergleicht zuerst die Gruppenpriorität: `ISR A` läuft zuerst (Subpriorität spielt hier keine Rolle!), `B` bleibt pending; nach `ISR A` springt die CPU per Tail-Chaining (6 Takte) direkt in `ISR B` und kehrt danach zu `main()` zurück.",
+        "`ISR B` läuft zuerst, weil sie die höhere Subpriorität besitzt.",
+        "`ISR A` und `ISR B` werden abwechselnd Befehl für Befehl ausgeführt.",
+        "`Interrupt B` geht verloren, während `ISR A` läuft."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Merksatz: Die Gruppenpriorität sticht IMMER die Subpriorität! Nur wenn zwei gleichzeitig anstehende Interrupts dieselbe Gruppenpriorität haben, entscheidet die Subpriorität."
+    },
+    {
+      "id": "mc_stm_045",
+      "chapter": "5. STM32: Architektur, RCC, PWR & RTC",
+      "type": "single",
+      "question": "Wofür steht die leere `while(1) {}`-Schleife am Ende der `main()`-Funktion in einem Embedded-Programm (STM32)?",
+      "options": [
+        "Sie verhindert, dass das Programm die `main()`-Funktion verlässt, und hält das System aktiv (z. B. um auf Interrupts zu warten oder im Loop Stromsparbefehle wie `__WFI()` auszuführen).",
+        "Sie löscht nach jedem Durchlauf alle Flash-Inhalte.",
+        "Sie ist ein Programmierfehler, der immer zu einem Hardware-Reset führt.",
+        "Sie deaktiviert automatisch den NVIC."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Auf einem Bare-Metal-Mikrocontroller gibt es kein Betriebssystem, zu dem `main()` zurückkehren könnte. Eine Endlosschleife (`while(1)`) hält das Programm am Laufen."
+    },
+    {
+      "id": "mc_stm_046",
+      "chapter": "8. STM32: USART, SPI, I2C & ADC",
+      "type": "single",
+      "question": "Welches Register steuert die Baudrate beim STM32-USART, und was passiert im synchronen USART-Modus während Start- und Stoppbit?",
+      "options": [
+        "Baudrate über `USARTx_BRR` (enthält `USARTDIV`). Im synchronen Modus wird der Takt über `SCLK` ausgegeben, aber während Start- und Stoppbit wird **kein Taktsignal** ausgegeben.",
+        "Baudrate über `TIMx_ARR`. Im synchronen Modus läuft `SCLK` auch während Start- und Stoppbit ununterbrochen weiter.",
+        "Baudrate über `GPIOx_OSPEEDR`. Der Takt läuft über `SDA`.",
+        "Im synchronen Modus gibt es überhaupt keine Datenbits."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Beides sind exakte TUWEL-Prüfungsfragen aus Paket 8: `USARTx_BRR` hält `USARTDIV`, und im synchronen USART-Modus liegt der Takt auf `SCLK`, pausiert jedoch während Start- und Stoppbit."
+    },
+    {
+      "id": "mc_arch_017",
+      "chapter": "9. Architektur: Pipelining, Hazards & Amdahl",
+      "type": "single",
+      "question": "[Amdahl's Law – Klausur 2021] Ein Programm braucht auf 1 Prozessor $n$ Sekunden. Bei massiver Parallelisierung ($N \\to \\infty$) sinkt die Laufzeit auf $\\frac{2}{3}n$ Sekunden. Wie groß ist der nicht parallelisierbare (serielle) Anteil?",
+      "options": [
+        "$\\frac{2}{3} \\approx 66{,}67\\%$",
+        "$\\frac{1}{3} \\approx 33{,}33\\%$",
+        "$50\\%$",
+        "$20\\%$"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Für $N \\to \\infty$ geht der parallelisierbare Zeitanteil gegen $0$; es bleibt ausschließlich der serielle Anteil übrig: $s = \\frac{2n/3}{n} = \\frac{2}{3} \\approx 66{,}67\\%$."
+    },
+    {
+      "id": "mc_vhdl_043",
+      "chapter": "1. VHDL: Grundlagen, Gajski & Typen",
+      "type": "single",
+      "question": "Welche Aussage zur Groß-/Kleinschreibung, zu Kommentaren und zu Anführungszeichen in VHDL ist korrekt?",
+      "options": [
+        "VHDL ist nicht case-sensitive (`clk` und `CLK` sind identisch); Einzelbits (`std_logic`) stehen in einfachen Anführungszeichen (`'1'`), Bitvektoren (`std_logic_vector`) in doppelten (`\"1010\"`).",
+        "VHDL unterscheidet strikt zwischen Groß- und Kleinschreibung wie C.",
+        "Einzelbits stehen in doppelten Anführungszeichen (`\"1\"`), Bitvektoren in einfachen (`'1010'`).",
+        "Integer-Zahlen müssen in VHDL immer in einfachen Anführungszeichen (`'5'`) geschrieben werden."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Häufige Syntaxfalle in der E-Klausur: `std_logic` = `'1'` (einfach), `std_logic_vector` = `\"101\"` (doppelt), `integer` = `5` (ohne Anführungszeichen)!"
+    },
+    {
+      "id": "mc_vhdl_044",
+      "chapter": "2. VHDL: Simulation, Delta-Zeit & Prozesse",
+      "type": "single",
+      "question": "Wodurch unterscheiden sich nebenläufige (concurrent) und sequenzielle (sequential) Anweisungen in VHDL?",
+      "options": [
+        "Concurrent Statements stehen direkt im Architecture-Body und werden konzeptionell gleichzeitig ausgewertet (Zeilenreihenfolge egal); Sequential Statements stehen in `process`, `function` oder `procedure` und werden zeilenweise von oben nach unten ausgeführt.",
+        "Concurrent Statements stehen immer innerhalb eines `process`; Sequential Statements immer außerhalb.",
+        "`if` und `case` sind concurrent Statements, während `with-select` ein sequential Statement ist.",
+        "Die Zeilenreihenfolge spielt in einem `process` bei Variablenzuweisungen keine Rolle."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Merke die Paare: Nebenläufig (in Architecture) = `with-select`, `when-else`, direkte Signalzuweisungen, `port map`. Sequenziell (im `process`) = `if-elsif-else`, `case`, `for`/`while`-Schleifen."
+    }
+  ]
+}

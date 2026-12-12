@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f6f4ee" />
+  <meta name="theme-color" content="#f5f2e8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Uni Lernapp</title>
@@ -11,13 +11,13 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=3" />
 
   <!-- KaTeX für mathematische & technische Formeln -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -95,6 +95,14 @@
           </div>
         </button>
 
+        <button class="mode-card important-mode" data-mode="important">
+          <div class="mode-icon">⭐</div>
+          <div class="mode-info">
+            <strong>Wichtige Prüfungsfragen</strong>
+            <span id="important-mode-sub">Fokus auf zentrale Klausurfragen</span>
+          </div>
+        </button>
+
         <button class="mode-card" data-mode="chapter">
           <div class="mode-icon">📚</div>
           <div class="mode-info">
@@ -137,13 +145,14 @@
         <div class="question-meta">
           <span id="q-chapter-tag" class="meta-tag">Kapitel</span>
           <span id="q-type-tag" class="meta-tag type-tag">Single-Choice</span>
+          <span id="q-important-tag" class="meta-tag important-tag hidden">★ Wichtig</span>
         </div>
 
         <div id="q-text" class="question-text"></div>
         <pre id="q-code" class="code-block hidden"><code></code></pre>
         <img id="q-image" class="question-image hidden" alt="Abbildung zur Frage" />
 
-        <!-- Auswahlantworten -->
+        <!-- Auswahlantworten (Single / Multiple / Boolean) -->
         <div id="options-container" class="options-list"></div>
 
         <!-- Rechen-Kurzfrage -->
@@ -156,7 +165,25 @@
           <small id="numeric-hint" class="muted-text"></small>
         </div>
 
-        <!-- Sofort-Erklärung (Lernmodus) -->
+        <!-- Code-Aufgabe (ohne Multiple Choice, mit Lösung anzeigen) -->
+        <div id="code-task-container" class="code-task-box hidden">
+          <p id="code-task-hint" class="muted-text" style="margin: 0 0 10px;">
+            Skizziere deine Lösung gedanklich oder auf Papier und prüfe sie dann mit der Musterlösung.
+          </p>
+          <div id="code-solution-wrapper" class="hidden">
+            <div class="solution-label">Musterlösung:</div>
+            <pre id="q-solution-code" class="code-block solution-code"><code></code></pre>
+          </div>
+        </div>
+
+        <!-- Kleiner Button: Antwort & Erklärung direkt anzeigen -->
+        <div id="reveal-bar" class="reveal-bar hidden">
+          <button type="button" id="btn-reveal-answer" class="btn-reveal-small">
+            💡 Antwort &amp; Erklärung anzeigen
+          </button>
+        </div>
+
+        <!-- Sofort-Erklärung -->
         <div id="feedback-box" class="feedback-box hidden">
           <div id="feedback-status" class="feedback-title"></div>
           <div id="feedback-explanation" class="feedback-text"></div>
@@ -166,6 +193,12 @@
       <div class="quiz-footer">
         <button id="btn-submit-answer" class="btn btn-primary full-width">Antwort prüfen</button>
         <button id="btn-next-question" class="btn btn-primary full-width hidden">Nächste Frage →</button>
+
+        <!-- Selbstbewertung nach Einblenden der Code-Lösung -->
+        <div id="code-self-grade" class="self-grade-grid hidden">
+          <button type="button" id="btn-code-wrong" class="btn btn-danger-soft">✕ Noch üben</button>
+          <button type="button" id="btn-code-correct" class="btn btn-success-solid">✓ Gewusst</button>
+        </div>
       </div>
     </section>
 
@@ -227,12 +260,12 @@
 
         <div class="field">
           <label for="import-default-subject">Fachname (optional, falls im JSON nicht gesetzt)</label>
-          <input type="text" id="import-default-subject" placeholder="z. B. Regelungstechnik" />
+          <input type="text" id="import-default-subject" placeholder="z. B. Microcomputer" />
         </div>
 
         <div class="field">
           <label for="json-textarea">Oder JSON-Block einfügen:</label>
-          <textarea id="json-textarea" rows="7" placeholder='{"subject": "Mein Fach", "questions": [...]}'></textarea>
+          <textarea id="json-textarea" rows="7" placeholder='{"subject": "Microcomputer", "questions": [...]}'></textarea>
         </div>
 
         <button id="btn-import-json" class="btn btn-primary full-width">Fragen speichern</button>
@@ -263,7 +296,7 @@
     <div class="modal-backdrop" id="close-exam-backdrop"></div>
     <div class="modal-content card">
       <h3 id="exam-modal-title">Prüfungssimulation starten</h3>
-      <p class="muted-text">Fragenbasis: aktuelle Fach-/Kapitelauswahl. Lösungen erscheinen erst nach Abgabe.</p>
+      <p class="muted-text">Fragenbasis: aktuelle Fach-/Kapitelauswahl. Lösungen erscheinen erst nach Abgabe (Code-Aufgaben per Selbstkontrolle).</p>
 
       <div class="field">
         <label for="exam-count">Anzahl der Fragen</label>

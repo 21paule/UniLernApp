@@ -1,10 +1,10 @@
-const CACHE_NAME = 'uni-lernapp-monet-v2';
+const CACHE_NAME = 'uni-lernapp-monet-v3';
 
 const APP_SHELL = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=3',
+  './app.js?v=3',
   './manifest.json',
   './icon.svg',
   './bg-monet.jpg',

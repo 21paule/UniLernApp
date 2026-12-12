@@ -1,37 +1,35 @@
 /* Monet "Vétheuil" – Helle Grundpalette passend zum Hintergrundbild */
 :root {
   --bg: #f5f2e8;
-  --surface: rgba(253, 251, 246, 0.86);       /* Leicht transparentes Alabaster-Milchglas */
+  --surface: rgba(253, 251, 246, 0.86);
   --surface-solid: #fdfbf6;
   --surface-alt: rgba(242, 238, 226, 0.85);
-  --text: #1f2d3d;                            /* Tiefes Schieferblau für hohen Kontrast */
+  --text: #1f2d3d;
   --text-muted: #526171;
   --border: rgba(210, 202, 184, 0.75);
 
-  --primary: #3b71ad;                         /* Himmelblau aus dem Gemälde */
+  --primary: #3b71ad;
   --primary-hover: #2d5c91;
   --primary-soft: rgba(59, 113, 173, 0.14);
 
-  --iris: #6d6da3;                            /* Lavendel-Akzent */
+  --iris: #6d6da3;
   --iris-soft: rgba(109, 109, 163, 0.15);
 
-  --success: #3c7d56;                         /* Sattes Gartengrün */
+  --success: #3c7d56;
   --success-soft: rgba(60, 125, 86, 0.16);
 
-  --danger: #c05a50;                          /* Warmes Dach-Terrakotta */
+  --danger: #c05a50;
   --danger-soft: rgba(192, 90, 80, 0.15);
 
-  --warning: #c28a27;                         /* Sonnenblumen-Ocker */
-  --warning-soft: rgba(194, 138, 39, 0.17);
+  --warning: #b37a18;
+  --warning-soft: rgba(194, 138, 39, 0.18);
 
-  /* Steuert, wie stark das Bild durchscheint (0.15 = sehr kräftig, 0.45 = sehr dezent) */
   --bg-veil: rgba(250, 247, 238, 0.28);
 
   --radius: 16px;
   --shadow: 0 6px 24px rgba(31, 45, 61, 0.10);
 }
 
-/* Optionaler Abendlicht-Modus (Monet-Dämmerung) */
 [data-theme="dark"] {
   --bg: #18222f;
   --surface: rgba(28, 39, 53, 0.84);
@@ -58,7 +56,6 @@
   --warning-soft: rgba(229, 187, 99, 0.20);
 
   --bg-veil: rgba(18, 26, 38, 0.58);
-
   --shadow: 0 6px 24px rgba(8, 12, 20, 0.36);
 }
 
@@ -77,7 +74,6 @@ body {
   background-color: var(--bg);
 }
 
-/* Fixiertes Hintergrundbild (iOS- & Android-kompatibel ohne Scroll-Ruckeln) */
 body::before {
   content: "";
   position: fixed;
@@ -90,7 +86,6 @@ body::before {
   transform: translateZ(0);
 }
 
-/* Sanfter Lichtschleier über dem Gemälde */
 body::after {
   content: "";
   position: fixed;
@@ -304,21 +299,10 @@ textarea {
   font-weight: 600;
 }
 
-.box-new .box-count {
-  color: var(--primary);
-}
-
-.box-learning .box-count {
-  color: var(--warning);
-}
-
-.box-error .box-count {
-  color: var(--danger);
-}
-
-.box-mastered .box-count {
-  color: var(--success);
-}
+.box-new .box-count { color: var(--primary); }
+.box-learning .box-count { color: var(--warning); }
+.box-error .box-count { color: var(--danger); }
+.box-mastered .box-count { color: var(--success); }
 
 .progress-track {
   width: 100%;
@@ -377,12 +361,16 @@ textarea {
   background: linear-gradient(135deg, var(--surface) 52%, rgba(59, 113, 173, 0.20));
 }
 
+.mode-card.important-mode .mode-icon {
+  background: var(--warning-soft);
+}
+
 .mode-card.error-mode .mode-icon {
   background: var(--danger-soft);
 }
 
 .mode-card.exam-mode .mode-icon {
-  background: var(--warning-soft);
+  background: var(--iris-soft);
 }
 
 .mode-icon {
@@ -456,7 +444,7 @@ textarea {
 }
 
 .meta-tag {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 8px;
@@ -469,21 +457,53 @@ textarea {
   color: var(--iris);
 }
 
+.important-tag {
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 700;
+}
+
 .question-text {
-  font-size: 1.05rem;
+  font-size: 1.03rem;
   font-weight: 600;
   margin-bottom: 16px;
   overflow-x: auto;
+}
+
+.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
 }
 
 .code-block {
   background: var(--surface-solid);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 12px;
+  padding: 12px 14px;
   overflow-x: auto;
-  font-size: 0.85rem;
-  margin-bottom: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  margin: 0 0 14px;
+  white-space: pre;
+}
+
+.solution-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.solution-code {
+  border-left: 4px solid var(--success);
+  background: var(--surface-solid);
 }
 
 .question-image {
@@ -511,7 +531,7 @@ textarea {
   border: 1.5px solid var(--border);
   background: var(--surface-solid);
   color: var(--text);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -576,6 +596,34 @@ textarea {
   overflow-x: auto;
 }
 
+/* Kleiner Button: Antwort & Erklärung anzeigen */
+.reveal-bar {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-reveal-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn-reveal-small:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
 .numeric-row {
   display: flex;
   align-items: center;
@@ -589,33 +637,36 @@ textarea {
 }
 
 .feedback-box {
-  margin-top: 16px;
+  margin-top: 14px;
   padding: 14px;
   border-radius: 13px;
   border-left: 4px solid var(--primary);
   background: var(--surface-solid);
 }
 
-.feedback-box.is-correct {
-  border-left-color: var(--success);
-}
-
-.feedback-box.is-wrong {
-  border-left-color: var(--danger);
-}
+.feedback-box.is-correct { border-left-color: var(--success); }
+.feedback-box.is-wrong { border-left-color: var(--danger); }
+.feedback-box.is-info { border-left-color: var(--warning); }
 
 .feedback-title {
   font-weight: 800;
   margin-bottom: 6px;
+  font-size: 0.94rem;
 }
 
 .feedback-text {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   overflow-x: auto;
 }
 
 .quiz-footer {
   margin-top: 16px;
+}
+
+.self-grade-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 /* Buttons */
@@ -650,6 +701,18 @@ textarea {
 
 .btn-primary:hover {
   background: var(--primary-hover);
+}
+
+.btn-success-solid {
+  background: var(--success);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(60, 125, 86, 0.24);
+}
+
+.btn-danger-soft {
+  background: var(--surface-solid);
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
 }
 
 .btn-secondary {

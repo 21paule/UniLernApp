@@ -11,7 +11,7 @@
 
   let session = {
     active: false,
-    mode: 'quick5', // 'quick5' | 'quick10' | 'chapter' | 'errors' | 'exam'
+    mode: 'quick5', // 'quick5' | 'quick10' | 'important' | 'chapter' | 'errors' | 'exam'
     questions: [],
     index: 0,
     score: 0,
@@ -41,7 +41,7 @@
     }
   }
 
-  // --- Standardmäßig helles Monet-Theme ---
+  // --- Helles Monet-Theme als Standard ---
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.THEME);
     applyTheme(saved === 'dark' ? 'dark' : 'light');
@@ -55,7 +55,7 @@
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#1c2430' : '#f6f4ee');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#18222f' : '#f5f2e8');
     }
   }
 
@@ -90,10 +90,9 @@
         }
       }
     } catch (_) {
-      // Offline-Fallback erfolgt über Service Worker & localStorage
+      // Offline-Fallback via Service Worker & localStorage
     }
 
-    // Lokal importierte Fragen drüberlegen (überschreiben ggf. gleiche IDs)
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_QUESTIONS);
       if (raw) {
@@ -123,9 +122,11 @@
       id: String(q.id),
       subject: q.subject || fallbackSubject || 'Allgemein',
       chapter: q.chapter || 'Allgemein',
-      type, // 'single' | 'multiple' | 'boolean' | 'numeric'
+      type, // 'single' | 'multiple' | 'boolean' | 'numeric' | 'code'
+      important: Boolean(q.important),
       question: q.question || '',
       code: q.code || '',
+      solutionCode: q.solutionCode || '',
       image: q.image || '',
       options,
       correct,
@@ -152,7 +153,7 @@
 
   function getProgress(qId) {
     return progressMap[qId] || {
-      box: 0, // 0 = Neu, 1 = Box 1, 2 = Gemeistert
+      box: 0,
       streak: 0,
       inErrorPool: false,
       attempts: 0,
@@ -254,10 +255,11 @@
 
   function updateDashboard() {
     const pool = getFilteredQuestions();
-    let cNew = 0, cLearn = 0, cErr = 0, cMast = 0;
+    let cNew = 0, cLearn = 0, cErr = 0, cMast = 0, cImp = 0;
 
     pool.forEach((q) => {
       const p = getProgress(q.id);
+      if (q.important) cImp++;
       if (p.inErrorPool) cErr++;
       if (p.box === 0) cNew++;
       else if (p.box === 1) cLearn++;
@@ -271,6 +273,13 @@
 
     const pct = pool.length ? Math.round((cMast / pool.length) * 100) : 0;
     document.getElementById('home-progress-fill').style.width = `${pct}%`;
+
+    const impSub = document.getElementById('important-mode-sub');
+    if (impSub) {
+      impSub.textContent =
+        cImp > 0 ? `${cImp} als wichtig markierte Fragen` : 'Keine markierten Fragen in dieser Auswahl';
+    }
+
     document.getElementById('error-mode-sub').textContent =
       cErr > 0 ? `${cErr} Frage(n) im Fehler-Pool` : 'Aktuell keine offenen Fehler';
   }
@@ -283,6 +292,14 @@
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  function prioritizePool(pool) {
+    const errors = shuffleArray(pool.filter((q) => getProgress(q.id).inErrorPool));
+    const box1 = shuffleArray(pool.filter((q) => !getProgress(q.id).inErrorPool && getProgress(q.id).box === 1));
+    const fresh = shuffleArray(pool.filter((q) => getProgress(q.id).box === 0));
+    const mastered = shuffleArray(pool.filter((q) => getProgress(q.id).box === 2));
+    return [...errors, ...box1, ...fresh, ...mastered];
   }
 
   function prepareQuestionInstance(q) {
@@ -320,16 +337,20 @@
         showToast('Keine Fehlerfragen vorhanden – alles sitzt!');
         return;
       }
+    } else if (mode === 'important') {
+      const impPool = basePool.filter((q) => q.important);
+      if (impPool.length === 0) {
+        showToast('Keine als wichtig markierten Fragen in dieser Auswahl.');
+        return;
+      }
+      const unmastered = impPool.filter((q) => getProgress(q.id).box < 2);
+      selected = prioritizePool(unmastered.length > 0 ? unmastered : impPool);
     } else if (mode === 'chapter') {
       const unmastered = basePool.filter((q) => getProgress(q.id).box < 2);
-      selected = shuffleArray(unmastered.length > 0 ? unmastered : basePool);
+      selected = prioritizePool(unmastered.length > 0 ? unmastered : basePool);
     } else if (mode === 'quick5' || mode === 'quick10') {
       const limit = mode === 'quick5' ? 5 : 10;
-      const errors = shuffleArray(basePool.filter((q) => getProgress(q.id).inErrorPool));
-      const box1 = shuffleArray(basePool.filter((q) => !getProgress(q.id).inErrorPool && getProgress(q.id).box === 1));
-      const fresh = shuffleArray(basePool.filter((q) => getProgress(q.id).box === 0));
-      const mastered = shuffleArray(basePool.filter((q) => getProgress(q.id).box === 2));
-      selected = [...errors, ...box1, ...fresh, ...mastered].slice(0, limit);
+      selected = prioritizePool(basePool).slice(0, limit);
     } else if (mode === 'exam') {
       const count = Math.min(examConfig.count, basePool.length);
       selected = shuffleArray(basePool).slice(0, count);
@@ -413,11 +434,13 @@
       single: 'Single-Choice',
       multiple: 'Multiple-Select (mehrere richtig)',
       boolean: 'Wahr / Falsch',
-      numeric: 'Rechen-Kurzfrage'
+      numeric: 'Rechen-Kurzfrage',
+      code: 'Code-Aufgabe (Selbstkontrolle)'
     };
     document.getElementById('q-type-tag').textContent = typeLabels[q.type] || 'Frage';
+    document.getElementById('q-important-tag').classList.toggle('hidden', !q.important);
 
-    document.getElementById('q-text').innerHTML = escapeHtmlWithLinebreaks(q.question);
+    document.getElementById('q-text').innerHTML = formatRichText(q.question);
 
     const codeEl = document.getElementById('q-code');
     if (q.code) {
@@ -437,15 +460,34 @@
 
     const optContainer = document.getElementById('options-container');
     const numContainer = document.getElementById('numeric-container');
+    const codeTaskContainer = document.getElementById('code-task-container');
+    const codeSolutionWrapper = document.getElementById('code-solution-wrapper');
+    const revealBar = document.getElementById('reveal-bar');
+    const revealBtn = document.getElementById('btn-reveal-answer');
     const feedbackBox = document.getElementById('feedback-box');
     const submitBtn = document.getElementById('btn-submit-answer');
     const nextBtn = document.getElementById('btn-next-question');
+    const selfGradeBox = document.getElementById('code-self-grade');
 
+    // Reset aller Bereiche
+    optContainer.classList.add('hidden');
+    numContainer.classList.add('hidden');
+    codeTaskContainer.classList.add('hidden');
+    codeSolutionWrapper.classList.add('hidden');
     feedbackBox.classList.add('hidden');
+    submitBtn.classList.add('hidden');
     nextBtn.classList.add('hidden');
+    selfGradeBox.classList.add('hidden');
+    revealBar.classList.add('hidden');
 
-    if (q.type === 'numeric') {
-      optContainer.classList.add('hidden');
+    if (q.type === 'code') {
+      // Code-Aufgabe: kein Multiple Choice, nur Angabe + Button zum Einblenden der Lösung
+      codeTaskContainer.classList.remove('hidden');
+      document.getElementById('code-task-hint').classList.remove('hidden');
+      document.getElementById('q-solution-code').querySelector('code').textContent = q.solutionCode;
+      revealBtn.textContent = '💡 Lösung & Erklärung anzeigen';
+      revealBar.classList.remove('hidden');
+    } else if (q.type === 'numeric') {
       numContainer.classList.remove('hidden');
       const numInput = document.getElementById('numeric-input');
       numInput.value = '';
@@ -457,8 +499,12 @@
       submitBtn.textContent = session.mode === 'exam'
         ? (isLast ? 'Prüfung abgeben' : 'Weiter →')
         : 'Antwort prüfen';
+
+      if (session.mode !== 'exam') {
+        revealBtn.textContent = '💡 Antwort & Erklärung anzeigen';
+        revealBar.classList.remove('hidden');
+      }
     } else {
-      numContainer.classList.add('hidden');
       optContainer.classList.remove('hidden');
       optContainer.innerHTML = '';
 
@@ -470,7 +516,7 @@
         btn.dataset.idx = idx;
         btn.innerHTML = `
           <span class="option-key">${q.type === 'boolean' ? (idx === 0 ? 'W' : 'F') : (letters[idx] || idx + 1)}</span>
-          <span class="option-content">${escapeHtmlWithLinebreaks(opt.text)}</span>
+          <span class="option-content">${formatRichText(opt.text)}</span>
         `;
         btn.addEventListener('click', () => handleOptionClick(idx));
         optContainer.appendChild(btn);
@@ -481,8 +527,12 @@
         submitBtn.textContent = session.mode === 'exam'
           ? (isLast ? 'Prüfung abgeben' : 'Weiter →')
           : 'Antwort prüfen';
-      } else {
-        submitBtn.classList.add('hidden');
+      }
+
+      // Kleiner Button für direkte Antwort + Erklärung (in allen Lernmodi)
+      if (session.mode !== 'exam') {
+        revealBtn.textContent = '💡 Antwort & Erklärung anzeigen';
+        revealBar.classList.remove('hidden');
       }
     }
 
@@ -498,7 +548,6 @@
       session.selectedIndices.add(idx);
 
       if (session.mode === 'exam') {
-        // Im Prüfungsmodus erst markieren, damit man sich nicht verklickt
         document.querySelectorAll('#options-container .option-btn').forEach((btn, i) => {
           btn.classList.toggle('selected', i === idx);
         });
@@ -515,6 +564,90 @@
         btn.classList.toggle('selected', session.selectedIndices.has(i));
       });
     }
+  }
+
+  // --- Kleiner Button: Antwort & Erklärung direkt anzeigen ---
+  function handleRevealAnswer() {
+    if (session.answeredCurrent) return;
+    const q = session.questions[session.index];
+    const revealBar = document.getElementById('reveal-bar');
+    const fbBox = document.getElementById('feedback-box');
+    const fbStatus = document.getElementById('feedback-status');
+    const fbText = document.getElementById('feedback-explanation');
+
+    revealBar.classList.add('hidden');
+
+    if (q.type === 'code') {
+      document.getElementById('code-task-hint').classList.add('hidden');
+      document.getElementById('code-solution-wrapper').classList.remove('hidden');
+      fbBox.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-info');
+      fbBox.classList.add('is-info');
+      fbStatus.textContent = '💡 Erklärung zur Musterlösung';
+      fbText.innerHTML = formatRichText(q.explanation);
+      document.getElementById('code-self-grade').classList.remove('hidden');
+      renderMath(document.getElementById('view-quiz'));
+      return;
+    }
+
+    // Multiple Choice / Numeric: richtige Antwort grün markieren & Erklärung einblenden
+    let correctAnswerText = '';
+    if (q.type === 'numeric') {
+      document.getElementById('numeric-input').disabled = true;
+      correctAnswerText = `${String(q.answer).replace('.', ',')} ${q.unit}`.trim();
+    } else {
+      const correctIndices = q.renderedOptions
+        .map((o, i) => (o.isCorrect ? i : -1))
+        .filter((i) => i !== -1);
+      correctAnswerText = correctIndices.map((i) => q.renderedOptions[i].text).join('; ');
+
+      document.querySelectorAll('#options-container .option-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (q.renderedOptions[i].isCorrect) {
+          btn.classList.add('correct');
+        }
+      });
+    }
+
+    session.answeredCurrent = true;
+    // Wer spickt, bekommt die Frage im Fehler-Pool zum späteren Wiederholen
+    recordQuestionResult(q.id, false);
+    session.records.push({
+      question: q,
+      isCorrect: false,
+      userAnswerText: 'Antwort eingeblendet',
+      correctAnswerText
+    });
+
+    document.getElementById('btn-submit-answer').classList.add('hidden');
+    const nextBtn = document.getElementById('btn-next-question');
+    nextBtn.classList.remove('hidden');
+    nextBtn.textContent =
+      session.index + 1 >= session.questions.length ? 'Auswertung anzeigen' : 'Nächste Frage →';
+
+    fbBox.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-info');
+    fbBox.classList.add('is-info');
+    fbStatus.innerHTML = `💡 Musterlösung &amp; Erklärung (im Fehler-Pool zum Üben vorgemerkt)`;
+    fbText.innerHTML = formatRichText(q.explanation);
+
+    renderMath(fbBox);
+  }
+
+  function handleCodeSelfGrade(isCorrect) {
+    if (session.answeredCurrent) return;
+    const q = session.questions[session.index];
+
+    session.answeredCurrent = true;
+    if (isCorrect) session.score += 1;
+    recordQuestionResult(q.id, isCorrect);
+
+    session.records.push({
+      question: q,
+      isCorrect,
+      userAnswerText: isCorrect ? 'Code-Lösung gewusst' : 'Code-Lösung noch üben',
+      correctAnswerText: 'Siehe Musterlösung'
+    });
+
+    advanceQuestion();
   }
 
   function evaluateCurrentQuestion() {
@@ -583,6 +716,7 @@
       return;
     }
 
+    document.getElementById('reveal-bar').classList.add('hidden');
     document.getElementById('btn-submit-answer').classList.add('hidden');
     const nextBtn = document.getElementById('btn-next-question');
     nextBtn.classList.remove('hidden');
@@ -593,12 +727,12 @@
     const fbStatus = document.getElementById('feedback-status');
     const fbText = document.getElementById('feedback-explanation');
 
-    fbBox.classList.remove('hidden', 'is-correct', 'is-wrong');
+    fbBox.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-info');
     fbBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
-    fbStatus.textContent = isCorrect
+    fbStatus.innerHTML = isCorrect
       ? '✓ Richtig!'
-      : `✕ Leider falsch (Richtig: ${correctAnswerText})`;
-    fbText.innerHTML = escapeHtmlWithLinebreaks(q.explanation);
+      : `✕ Leider falsch`;
+    fbText.innerHTML = formatRichText(q.explanation);
 
     renderMath(fbBox);
   }
@@ -607,6 +741,7 @@
     if (session.index + 1 < session.questions.length) {
       session.index += 1;
       renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       finishSession();
     }
@@ -659,20 +794,24 @@
     if (session.records.length > 0) {
       reviewSection.classList.remove('hidden');
       reviewList.innerHTML = session.records
-        .map(
-          (rec, idx) => `
-          <div class="review-item ${rec.isCorrect ? '' : 'wrong'}">
-            <div style="font-weight:700; margin-bottom:4px;">
-              ${rec.isCorrect ? '✓' : '✕'} Frage ${idx + 1}: ${escapeHtmlWithLinebreaks(rec.question.question)}
+        .map((rec, idx) => {
+          const codeBlockHtml = rec.question.type === 'code' && rec.question.solutionCode
+            ? `<pre class="code-block solution-code" style="margin-top:8px;"><code>${escapeHtml(rec.question.solutionCode)}</code></pre>`
+            : '';
+          return `
+            <div class="review-item ${rec.isCorrect ? '' : 'wrong'}">
+              <div style="font-weight:700; margin-bottom:4px;">
+                ${rec.isCorrect ? '✓' : '✕'} Frage ${idx + 1}: ${formatRichText(rec.question.question)}
+              </div>
+              <div class="muted-text" style="margin-bottom:6px;">
+                Deine Antwort: <strong>${formatRichText(rec.userAnswerText)}</strong><br/>
+                ${rec.isCorrect || rec.question.type === 'code' ? '' : `Richtige Antwort: <strong>${formatRichText(rec.correctAnswerText)}</strong>`}
+              </div>
+              ${codeBlockHtml}
+              <div style="font-size:0.88rem;">${formatRichText(rec.question.explanation)}</div>
             </div>
-            <div class="muted-text" style="margin-bottom:6px;">
-              Deine Antwort: <strong>${escapeHtmlWithLinebreaks(rec.userAnswerText)}</strong><br/>
-              ${rec.isCorrect ? '' : `Richtige Antwort: <strong>${escapeHtmlWithLinebreaks(rec.correctAnswerText)}</strong>`}
-            </div>
-            <div style="font-size:0.88rem;">${escapeHtmlWithLinebreaks(rec.question.explanation)}</div>
-          </div>
-        `
-        )
+          `;
+        })
         .join('');
       renderMath(reviewList);
     } else {
@@ -727,7 +866,7 @@
       card.className = 'chapter-stat-card';
       card.innerHTML = `
         <div class="chapter-stat-head">
-          <span>${escapeHtmlWithLinebreaks(label)}</span>
+          <span>${escapeHtml(label)}</span>
           <span>${m}/${qs.length} (${pct} %)</span>
         </div>
         <div class="progress-track">
@@ -799,9 +938,12 @@
           type: q.type,
           question: q.question
         };
+        if (q.important) clean.important = true;
         if (q.code) clean.code = q.code;
         if (q.image) clean.image = q.image;
-        if (q.type === 'single' || q.type === 'multiple') {
+        if (q.type === 'code') {
+          clean.solutionCode = q.solutionCode;
+        } else if (q.type === 'single' || q.type === 'multiple') {
           clean.options = q.options;
           clean.correct = q.correct;
         } else if (q.type === 'boolean') {
@@ -901,6 +1043,10 @@
     // Quiz-Steuerung
     document.getElementById('btn-submit-answer').addEventListener('click', evaluateCurrentQuestion);
     document.getElementById('btn-next-question').addEventListener('click', advanceQuestion);
+    document.getElementById('btn-reveal-answer').addEventListener('click', handleRevealAnswer);
+    document.getElementById('btn-code-correct').addEventListener('click', () => handleCodeSelfGrade(true));
+    document.getElementById('btn-code-wrong').addEventListener('click', () => handleCodeSelfGrade(false));
+
     document.getElementById('numeric-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         if (!session.answeredCurrent) evaluateCurrentQuestion();
@@ -991,11 +1137,17 @@
     }
   }
 
-  function escapeHtmlWithLinebreaks(str) {
+  function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatRichText(str) {
+    return escapeHtml(str)
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br/>');
   }
 
